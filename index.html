@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bầu Cua Tôm Cá — Trò chơi dân gian</title>
+<meta name="description" content="Bầu Cua Tôm Cá online — Chơi nhóm, cược vui, xúc xắc công bằng. Tạo phòng, chia sẻ mã, thắng lớn!">
+<meta name="theme-color" content="#1a0f0a">
+<meta property="og:title" content="Bầu Cua Tôm Cá">
+<meta property="og:description" content="Trò chơi dân gian Việt Nam — Chơi nhóm, cược vui!">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFD700'/%3E%3Ctext x='50' y='75' font-size='70' text-anchor='middle' fill='%231a0f0a' font-family='sans-serif' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RESET & THEME
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#1a0f0a;
+  --bg-2:#241610;
+  --surface:#2a1a12;
+  --surface-2:#3a251a;
+  --surface-3:#4a3122;
+  --gold:#FFD700;
+  --gold-h:#FFE44D;
+  --gold-dim:#B8940A;
+  --red:#E63946;
+  --red-h:#FF5566;
+  --green:#06D6A0;
+  --green-h:#2DEBBA;
+  --blue:#4D96FF;
+  --pink:#FF6B9D;
+  --text:#FFF8E7;
+  --text-muted:#B8A088;
+  --text-dim:#7A6650;
+  --border:rgba(255,215,0,0.12);
+  --border-strong:rgba(255,215,0,0.28);
+  --radius:14px;
+  --radius-lg:20px;
+  --font-head:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Be Vietnam Pro',system-ui,sans-serif;
+  --ease:cubic-bezier(0.4,0,0.2,1);
+  --glow-gold:0 0 32px rgba(255,215,0,0.2);
+  --glow-red:0 0 32px rgba(230,57,70,0.25);
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.55;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  position:relative;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%,rgba(255,215,0,0.07),transparent 60%),
+    radial-gradient(ellipse 50% 40% at 85% 100%,rgba(230,57,70,0.08),transparent 60%),
+    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(255,140,66,0.04),transparent 60%);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle,rgba(255,215,0,0.04) 1px,transparent 1px);
+  background-size:32px 32px;
+  opacity:0.7;
+}
+#app{position:relative;z-index:1;min-height:100vh;padding:20px 16px}
+
+/* ============================================================
+   TYPOGRAPHY & SHARED
+   ============================================================ */
+h1,h2,h3{font-family:var(--font-head);line-height:1.15;font-weight:700}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit}
+input:focus,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:var(--radius);
+  font-family:var(--font-head);font-weight:600;font-size:0.95rem;
+  background:var(--surface-2);color:var(--text);
+  border:1.5px solid var(--border-strong);
+  transition:all 0.2s var(--ease);white-space:nowrap;user-select:none;
+}
+.btn:hover:not(:disabled){transform:translateY(-2px);border-color:var(--gold);box-shadow:var(--glow-gold)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:0.4;cursor:not-allowed}
+.btn--primary{background:linear-gradient(135deg,var(--gold),var(--gold-h));color:#1a0f0a;border-color:transparent;font-weight:700;box-shadow:var(--glow-gold)}
+.btn--primary:hover:not(:disabled){background:linear-gradient(135deg,var(--gold-h),#FFF07A);border-color:transparent;transform:translateY(-2px) scale(1.02)}
+.btn--danger{background:linear-gradient(135deg,var(--red),var(--red-h));color:#fff;border-color:transparent;font-weight:700;box-shadow:var(--glow-red)}
+.btn--danger:hover:not(:disabled){background:linear-gradient(135deg,var(--red-h),#FF7788);border-color:transparent}
+.btn--secondary{background:transparent;color:var(--gold);border-color:var(--gold-dim)}
+.btn--lg{padding:16px 28px;font-size:1.05rem;width:100%}
+.btn--small{padding:8px 14px;font-size:0.82rem}
+
+.input{
+  width:100%;padding:13px 16px;border-radius:var(--radius);
+  border:1.5px solid var(--border-strong);background:var(--surface);
+  color:var(--text);font-size:0.95rem;font-weight:500;
+  transition:all 0.2s var(--ease);
+}
+.input:focus{outline:none;border-color:var(--gold);background:var(--surface-2);box-shadow:0 0 0 3px rgba(255,215,0,0.12)}
+.input::placeholder{color:var(--text-dim)}
+.input--error{border-color:var(--red);animation:shake 0.3s}
+.input--code{text-transform:uppercase;letter-spacing:0.15em;font-family:var(--font-head);font-weight:700;text-align:center;font-size:1.1rem}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(0.85)}100%{opacity:1;transform:scale(1)}}
+@keyframes bounceIn{0%{opacity:0;transform:scale(0.3) rotate(-15deg)}60%{opacity:1;transform:scale(1.1) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes shakeDice{0%,100%{transform:rotate(-8deg) scale(1)}25%{transform:rotate(8deg) scale(1.08)}50%{transform:rotate(-6deg) scale(1.02)}75%{transform:rotate(6deg) scale(1.06)}}
+@keyframes glowPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,0.4)}50%{box-shadow:0 0 0 16px rgba(255,215,0,0)}}
+
+/* ============================================================
+   ENTRY SCREEN
+   ============================================================ */
+.entry{max-width:880px;margin:0 auto;padding:32px 0;animation:fadeIn 0.4s var(--ease)}
+.entry__header{text-align:center;margin-bottom:36px}
+.entry__emoji{font-size:3.5rem;line-height:1;margin-bottom:16px;display:inline-block;animation:glowPulse 2.4s ease-in-out infinite;padding:20px;border-radius:50%;background:var(--surface);border:2px solid var(--border-strong)}
+.entry__title{font-size:clamp(2rem,6vw,3.2rem);letter-spacing:-0.02em;margin-bottom:8px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-h) 50%,var(--red) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.entry__sub{color:var(--text-muted);font-size:1rem}
+.entry__name-row{max-width:420px;margin:0 auto 28px}
+.entry__label{display:block;margin-bottom:8px;font-weight:600;font-size:0.88rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em}
+.entry__cards{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;margin-bottom:24px}
+.entry__card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);
+  padding:28px 24px;display:flex;flex-direction:column;gap:14px;
+  transition:all 0.3s var(--ease);
+}
+.entry__card:hover{border-color:var(--border-strong);transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.entry__card-title{font-size:1.2rem;color:var(--text);display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.entry__card-title span{font-size:1.4rem}
+.entry__card-desc{font-size:0.88rem;color:var(--text-muted)}
+.entry__field{display:flex;flex-direction:column;gap:6px}
+.entry__field-label{font-size:0.78rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
+.entry__tip{text-align:center;font-size:0.85rem;color:var(--text-dim);margin-top:16px;line-height:1.6}
+.entry__tip code{background:var(--surface-2);padding:2px 8px;border-radius:6px;color:var(--gold);font-family:var(--font-head);font-weight:600}
+
+/* Config row */
+.config{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.config__field{display:flex;flex-direction:column;gap:6px}
+.config__label{font-size:0.72rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em}
+.config__select,.config__number{
+  width:100%;padding:10px 12px;border-radius:10px;
+  border:1.5px solid var(--border-strong);background:var(--surface-2);
+  color:var(--text);font-family:var(--font-head);font-weight:600;font-size:0.92rem;
+  cursor:pointer;transition:all 0.2s var(--ease);
+}
+.config__select:focus,.config__number:focus{outline:none;border-color:var(--gold)}
+.config__select option{background:var(--surface-2);color:var(--text)}
+
+/* Rounds slider */
+.slider-wrap{display:flex;flex-direction:column;gap:6px}
+.slider-row{display:flex;align-items:center;gap:10px}
+.slider-val{font-family:var(--font-head);font-weight:700;font-size:1.1rem;color:var(--gold);min-width:32px;text-align:center}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:8px;border-radius:999px;
+  background:var(--surface-3);cursor:pointer;outline:none;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-h));
+  border:3px solid var(--bg);box-shadow:0 0 12px rgba(255,215,0,0.5);
+  cursor:pointer;transition:transform 0.15s;
+}
+input[type="range"]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type="range"]::-moz-range-thumb{
+  width:22px;height:22px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-h));
+  border:3px solid var(--bg);cursor:pointer;
+}
+
+/* ============================================================
+   LOBBY
+   ============================================================ */
+.lobby{max-width:820px;margin:0 auto;padding:16px 0;animation:fadeIn 0.4s var(--ease)}
+.lobby__header{text-align:center;margin-bottom:32px}
+.lobby__title{font-size:2rem;margin-bottom:16px}
+.lobby__code-wrap{
+  display:inline-flex;align-items:center;gap:12px;padding:10px 14px 10px 20px;
+  background:var(--surface);border:1.5px solid var(--border-strong);border-radius:var(--radius-lg);
+  box-shadow:var(--glow-gold);
+}
+.lobby__code-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.15em;color:var(--text-muted);font-weight:600}
+.lobby__code{font-family:var(--font-head);font-weight:800;font-size:1.6rem;letter-spacing:0.2em;color:var(--gold)}
+.lobby__config{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.lobby__config-item{padding:8px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);font-size:0.88rem}
+.lobby__config-item b{color:var(--gold);font-family:var(--font-head)}
+.lobby__players{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px}
+.lobby__players-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.lobby__players-header h2{font-size:1.05rem}
+.lobby__min{font-size:0.82rem;color:var(--text-muted);padding:4px 12px;border-radius:999px;background:var(--surface-2)}
+.lobby__min.is-ok{color:var(--green);background:rgba(6,214,160,0.1)}
+.lobby__players-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.lobby__player{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--radius);
+  transition:all 0.2s var(--ease);
+}
+.lobby__player.is-me{border-color:var(--gold);background:rgba(255,215,0,0.06)}
+.lobby__player-avatar{
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:hsl(calc(var(--i) * 51 + 40),65%,55%);color:#1a0f0a;
+  font-weight:800;font-family:var(--font-head);flex-shrink:0;font-size:0.92rem;
+}
+.lobby__player-name{font-weight:600;font-size:0.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lobby__player-you{margin-left:auto;font-size:0.72rem;color:var(--gold);font-weight:700;flex-shrink:0}
+.lobby__actions{text-align:center}
+.lobby__waiting{color:var(--text-muted);font-size:0.95rem;padding:16px;background:var(--surface);border-radius:var(--radius);border:1.5px dashed var(--border-strong)}
+
+/* ============================================================
+   GAME HEADER
+   ============================================================ */
+.game{max-width:980px;margin:0 auto;animation:fadeIn 0.4s var(--ease)}
+.game__header{
+  display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;
+  padding:14px 20px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);margin-bottom:20px;
+  position:sticky;top:12px;z-index:10;backdrop-filter:blur(12px);
+}
+.game__title{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--gold);white-space:nowrap}
+.game__title span{font-size:1.3rem;margin-right:4px}
+.game__center{text-align:center;font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--text)}
+.game__center small{display:block;font-size:0.78rem;color:var(--text-muted);font-weight:500;margin-top:2px}
+.game__money{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.game__money-label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);font-weight:600}
+.game__money-value{font-family:var(--font-head);font-weight:800;font-size:1.35rem;color:var(--gold)}
+
+/* ============================================================
+   PLAYER STRIP
+   ============================================================ */
+.player-strip{
+  display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;
+  margin-bottom:20px;scrollbar-width:thin;scrollbar-color:var(--surface-3) transparent;
+}
+.player-strip::-webkit-scrollbar{height:6px}
+.player-strip::-webkit-scrollbar-track{background:transparent}
+.player-strip::-webkit-scrollbar-thumb{background:var(--surface-3);border-radius:999px}
+.p-strip-item{
+  flex-shrink:0;display:flex;flex-direction:column;gap:2px;
+  padding:8px 14px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius);min-width:110px;
+  transition:all 0.2s var(--ease);
+}
+.p-strip-item.is-me{border-color:var(--gold);background:rgba(255,215,0,0.05)}
+.p-strip-item.is-locked{border-color:var(--green);background:rgba(6,214,160,0.05)}
+.p-strip-name{font-weight:600;font-size:0.82rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-strip-money{font-family:var(--font-head);font-weight:700;font-size:0.95rem;color:var(--gold)}
+.p-strip-status{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;font-weight:600}
+.p-strip-item.is-locked .p-strip-status{color:var(--green)}
+
+/* ============================================================
+   BETTING PHASE
+   ============================================================ */
+.phase{animation:fadeIn 0.3s var(--ease)}
+.phase__title{text-align:center;margin-bottom:20px}
+.phase__title h2{font-size:1.4rem;margin-bottom:6px}
+.phase__title p{color:var(--text-muted);font-size:0.9rem}
+
+.symbols{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-bottom:20px;
+}
+.symbol{
+  position:relative;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:18px 8px;border-radius:var(--radius-lg);
+  background:var(--surface);
+  border:2.5px solid var(--border-strong);
+  cursor:pointer;user-select:none;
+  transition:all 0.18s var(--ease);
+  overflow:hidden;
+  min-height:130px;
+}
+.symbol:hover:not(.is-disabled){transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--glow-gold)}
+.symbol:active:not(.is-disabled){transform:translateY(-1px)}
+.symbol.is-disabled{cursor:not-allowed;opacity:0.6}
+.symbol__bg{
+  position:absolute;inset:0;opacity:0.12;transition:opacity 0.2s;
+  background:radial-gradient(circle at 50% 30%,var(--sym-color),transparent 70%);
+}
+.symbol:hover:not(.is-disabled) .symbol__bg{opacity:0.25}
+.symbol__emoji{font-size:2.6rem;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3))}
+.symbol__name{font-family:var(--font-head);font-weight:700;font-size:0.92rem;color:var(--text);position:relative;z-index:1}
+.symbol__bet{
+  display:none;position:relative;z-index:1;
+  padding:2px 10px;border-radius:999px;
+  background:var(--gold);color:#1a0f0a;
+  font-family:var(--font-head);font-weight:800;font-size:0.85rem;
+  animation:popIn 0.25s var(--ease);
+  box-shadow:0 0 12px rgba(255,215,0,0.4);
+}
+.symbol.has-bet .symbol__bet{display:inline-block}
+.symbol.has-bet{border-color:var(--gold);background:rgba(255,215,0,0.06)}
+.symbol__sub{
+  display:none;position:absolute;bottom:6px;right:8px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--red);color:#fff;font-weight:800;font-size:0.9rem;
+  align-items:center;justify-content:center;
+  z-index:2;border:2px solid var(--bg);cursor:pointer;
+  transition:transform 0.15s;
+}
+.symbol.has-bet .symbol__sub{display:flex}
+.symbol__sub:hover{transform:scale(1.15)}
+
+/* Chips */
+.chips-bar{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:14px 16px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);margin-bottom:12px;
+}
+.chips-bar__label{font-size:0.78rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:600;margin-right:4px}
+.chip{
+  padding:8px 14px;border-radius:999px;
+  background:var(--surface-2);border:2px solid var(--border-strong);
+  font-family:var(--font-head);font-weight:700;font-size:0.88rem;color:var(--text);
+  cursor:pointer;transition:all 0.15s var(--ease);
+}
+.chip:hover:not(:disabled){border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.chip.is-active{background:linear-gradient(135deg,var(--gold),var(--gold-h));color:#1a0f0a;border-color:transparent;box-shadow:var(--glow-gold)}
+.chip:disabled{opacity:0.35;cursor:not-allowed}
+
+/* Total bar */
+.total-bar{
+  display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;
+  padding:16px 20px;background:var(--surface);border:1.5px solid var(--border);
+  border-radius:var(--radius-lg);margin-bottom:16px;
+}
+.total-bar__info{display:flex;gap:20px;flex-wrap:wrap}
+.total-bar__item{display:flex;flex-direction:column;gap:2px}
+.total-bar__label{font-size:0.72rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:600}
+.total-bar__value{font-family:var(--font-head);font-weight:800;font-size:1.15rem;color:var(--gold)}
+.total-bar__value--danger{color:var(--red)}
+.total-bar__value--green{color:var(--green)}
+.total-bar__actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* Force roll warning */
+.force-roll{text-align:center;padding:12px;background:rgba(230,57,70,0.08);border:1.5px dashed var(--red);border-radius:var(--radius);margin-bottom:16px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;font-size:0.88rem;color:var(--text-muted)}
+
+/* ============================================================
+   ROLLING PHASE (dice animation)
+   ============================================================ */
+.dice-stage{
+  display:flex;justify-content:center;gap:20px;flex-wrap:wrap;
+  padding:40px 20px;margin-bottom:20px;
+}
+.dice{
+  width:110px;height:110px;
+  border-radius:22px;
+  display:grid;place-items:center;
+  font-size:3.8rem;line-height:1;
+  background:linear-gradient(145deg,#FFF8E7,#E8D5B8);
+  border:3px solid rgba(0,0,0,0.15);
+  box-shadow:
+    inset 0 -8px 16px rgba(0,0,0,0.12),
+    inset 0 6px 12px rgba(255,255,255,0.9),
+    0 14px 32px rgba(0,0,0,0.5);
+  transition:transform 0.15s var(--ease);
+  position:relative;
+  user-select:none;
+}
+.dice::after{
+  content:'';position:absolute;inset:6px;border-radius:16px;
+  border:1.5px solid rgba(0,0,0,0.06);pointer-events:none;
+}
+.dice.is-rolling{animation:shakeDice 0.25s infinite}
+.dice.is-settled{animation:bounceIn 0.55s var(--ease) both}
+.dice--1{animation-delay:0.02s}
+.dice--2{animation-delay:0.08s}
+.dice--3{animation-delay:0.14s}
+
+.rolling-text{text-align:center;color:var(--text-muted);font-size:1rem;font-weight:600;margin-bottom:16px}
+
+/* ============================================================
+   RESULT PHASE
+   ============================================================ */
+.result{
+  background:var(--surface);border:1.5px solid var(--border-strong);
+  border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;
+  animation:popIn 0.5s var(--ease);
+}
+.result__header{text-align:center;margin-bottom:20px}
+.result__title{font-size:1.3rem;margin-bottom:6px;color:var(--gold)}
+.result__dice-row{display:flex;justify-content:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.result__dice{
+  width:80px;height:80px;border-radius:16px;
+  display:grid;place-items:center;font-size:2.8rem;
+  background:linear-gradient(145deg,#FFF8E7,#E8D5B8);
+  border:2.5px solid rgba(0,0,0,0.15);
+  box-shadow:inset 0 -6px 12px rgba(0,0,0,0.1),inset 0 4px 8px rgba(255,255,255,0.8),0 8px 20px rgba(0,0,0,0.4);
+  position:relative;
+}
+.result__dice-face{font-size:2.6rem;line-height:1}
+.result__breakdown-title{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:700;margin-bottom:12px}
+.result__breakdown{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.result__row{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;
+  padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:0.9rem;
+  border-left:3px solid transparent;
+}
+.result__row.is-win{border-left-color:var(--green);background:rgba(6,214,160,0.08)}
+.result__row.is-lose{border-left-color:var(--red);background:rgba(230,57,70,0.05)}
+.result__row-emoji{font-size:1.5rem}
+.result__row-name{font-weight:600}
+.result__row-count{font-size:0.82rem;color:var(--text-muted);font-family:var(--font-head);font-weight:600}
+.result__row-win{font-family:var(--font-head);font-weight:800;font-size:1rem}
+.result__row.is-win .result__row-win{color:var(--green)}
+.result__row.is-lose .result__row-win{color:var(--red)}
+.result__total{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:14px 18px;border-radius:var(--radius);
+  background:var(--surface-2);border:1.5px solid var(--border-strong);
+  margin-bottom:16px;
+}
+.result__total-label{font-size:0.88rem;color:var(--text-muted);font-weight:600}
+.result__total-value{font-family:var(--font-head);font-weight:800;font-size:1.5rem}
+.result__total-value.is-win{color:var(--green)}
+.result__total-value.is-lose{color:var(--red)}
+.result__total-value.is-neutral{color:var(--text)}
+
+.result__others{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.result__other{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;
+  padding:8px 14px;background:var(--surface-2);border-radius:10px;font-size:0.88rem;
+}
+.result__other-name{font-weight:600}
+.result__other-net{font-family:var(--font-head);font-weight:700}
+.result__other-net.is-win{color:var(--green)}
+.result__other-net.is-lose{color:var(--red)}
+
+.result__actions{text-align:center}
+.result__waiting{color:var(--text-muted);font-size:0.92rem;padding:12px}
+
+/* ============================================================
+   END PHASE
+   ============================================================ */
+.end-banner{
+  text-align:center;padding:40px 24px;border-radius:var(--radius-lg);margin-bottom:28px;
+  background:linear-gradient(135deg,rgba(255,215,0,0.15),rgba(230,57,70,0.1));
+  border:1.5px solid var(--gold);animation:bounceIn 0.7s var(--ease);
+}
+.end-banner__icon{font-size:4rem;line-height:1;margin-bottom:12px}
+.end-banner__title{font-size:clamp(1.6rem,5vw,2.4rem);margin-bottom:8px;color:var(--gold)}
+.end-banner__winner{font-size:1.15rem;margin-bottom:4px}
+.end-banner__winner b{color:var(--gold);font-family:var(--font-head);font-size:1.4rem}
+.end-banner__sub{color:var(--text-muted);font-size:0.92rem}
+
+.ranking{max-width:640px;margin:0 auto 24px}
+.ranking__title{font-size:1.15rem;margin-bottom:14px;text-align:center;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;font-weight:700;font-size:0.85rem}
+.ranking__list{display:flex;flex-direction:column;gap:8px}
+.rank-item{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;
+  padding:12px 16px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);
+  transition:all 0.2s var(--ease);
+}
+.rank-item.is-first{border-color:var(--gold);background:rgba(255,215,0,0.06);box-shadow:var(--glow-gold)}
+.rank-item__rank{
+  width:32px;height:32px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface-3);color:var(--text);font-family:var(--font-head);font-weight:800;font-size:0.88rem;
+  flex-shrink:0;
+}
+.rank-item.is-first .rank-item__rank{background:linear-gradient(135deg,var(--gold),var(--gold-h));color:#1a0f0a}
+.rank-item__name{font-weight:600;font-size:0.95rem}
+.rank-item__name small{display:block;font-size:0.75rem;color:var(--text-muted);font-weight:500}
+.rank-item__money{font-family:var(--font-head);font-weight:800;font-size:1.1rem;color:var(--gold)}
+.rank-item__delta{font-family:var(--font-head);font-weight:700;font-size:0.85rem;padding:2px 8px;border-radius:999px}
+.rank-item__delta.is-win{background:rgba(6,214,160,0.15);color:var(--green)}
+.rank-item__delta.is-lose{background:rgba(230,57,70,0.15);color:var(--red)}
+
+.end-actions{text-align:center}
+
+/* ============================================================
+   TOP ACTIONS
+   ============================================================ */
+.top-actions{position:fixed;top:14px;right:14px;z-index:20;display:flex;gap:8px}
+.top-actions button{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--surface);border:1.5px solid var(--border-strong);
+  display:grid;place-items:center;font-size:1.1rem;
+  transition:all 0.2s var(--ease);
+}
+.top-actions button:hover{transform:scale(1.08);border-color:var(--gold)}
+
+/* Error / Loading */
+.error{max-width:480px;margin:80px auto;text-align:center;padding:32px;background:var(--surface);border-radius:var(--radius-lg);border:1.5px solid var(--red)}
+.error h2{color:var(--red);margin-bottom:12px}
+.error p{color:var(--text-muted);margin-bottom:20px}
+.loading{text-align:center;padding:80px 20px;color:var(--text-muted)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:720px){
+  #app{padding:14px 10px}
+  .entry__cards{grid-template-columns:1fr}
+  .config{grid-template-columns:1fr}
+  .game__header{grid-template-columns:1fr;gap:10px;text-align:center;position:static}
+  .game__title{justify-self:center}
+  .game__money{align-items:center;flex-direction:row;gap:8px;justify-content:center}
+  .symbols{grid-template-columns:repeat(3,1fr);gap:8px}
+  .symbol{padding:14px 4px;min-height:110px}
+  .symbol__emoji{font-size:2rem}
+  .symbol__name{font-size:0.82rem}
+  .dice{width:88px;height:88px;font-size:3rem}
+  .result__dice{width:64px;height:64px;font-size:2.2rem}
+  .total-bar{grid-template-columns:1fr;gap:14px}
+  .total-bar__actions{justify-content:stretch}
+  .total-bar__actions .btn{flex:1}
+  .btn--lg{padding:14px 20px}
+  .result__row{grid-template-columns:auto 1fr auto;font-size:0.85rem;gap:8px}
+  .result__row-count{display:none}
+}
+@media (max-width:400px){
+  .symbols{grid-template-columns:repeat(2,1fr)}
+  .dice{width:72px;height:72px;font-size:2.4rem}
+  .lobby__code{font-size:1.25rem}
+  .rank-item{grid-template-columns:auto 1fr auto;gap:10px;padding:10px 12px}
+  .rank-item__delta{display:none}
+  .chips-bar{padding:10px 12px}
+  .chip{padding:6px 11px;font-size:0.8rem}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms !important;transition-duration:0.01ms !important}
+}
+</style>
+</head>
+<body>
+
+<div class="top-actions">
+  <button id="btn-leave" title="Rời phòng" aria-label="Rời phòng" style="display:none">✕</button>
+</div>
+<div id="app"></div>
+
+<script>
+/* ============================================================
+   ÂM THANH (Web Audio API)
+   ============================================================ */
+const Sound = {
+  enabled: true, ctx: null,
+  init() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){ this.enabled=false; } }
+    if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+    return this.ctx;
+  },
+  tone(freq, dur, type='sine', vol=0.08, delay=0) {
+    if (!this.enabled) return;
+    const ctx = this.init(); if (!ctx) return;
+    const t = ctx.currentTime + delay;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g).connect(ctx.destination);
+    o.start(t); o.stop(t + dur);
+  },
+  chip() { this.tone(1400, 0.06, 'square', 0.04); },
+  lock() { this.tone(700, 0.1, 'sine', 0.08); setTimeout(()=>this.tone(1000,0.12,'sine',0.08),80); },
+  diceRoll() {
+    for (let i = 0; i < 8; i++) setTimeout(() => this.tone(200+Math.random()*400, 0.04, 'square', 0.03), i*70);
+  },
+  win() { [523,659,784,1046].forEach((f,i)=>this.tone(f,0.35,'triangle',0.1,i*100)); },
+  lose() { [400,320,250].forEach((f,i)=>this.tone(f,0.3,'sine',0.09,i*120)); },
+  bigWin() { [523,659,784,1046,1318].forEach((f,i)=>this.tone(f,0.4,'triangle',0.12,i*90)); },
+  error() { this.tone(180,0.2,'sawtooth',0.1); }
+};
+
+/* ============================================================
+   BIỂU TƯỢNG BẦU CUA
+   ============================================================ */
+const SYMBOLS = [
+  { id:'bau', name:'Bầu', emoji:'🎃', color:'#FF8C42' },
+  { id:'cua', name:'Cua', emoji:'🦀', color:'#E63946' },
+  { id:'tom', name:'Tôm', emoji:'🦐', color:'#FF6B9D' },
+  { id:'ca',  name:'Cá',  emoji:'🐟', color:'#4D96FF' },
+  { id:'ga',  name:'Gà',  emoji:'🐓', color:'#FFD93D' },
+  { id:'nai', name:'Nai', emoji:'🦌', color:'#A87F5D' }
+];
+const SYMBOL_MAP = Object.fromEntries(SYMBOLS.map(s => [s.id, s]));
+
+/* ============================================================
+   RANDOM CÔNG BẰNG (crypto)
+   ============================================================ */
+function fairDie() {
+  const buf = new Uint32Array(1);
+  const limit = Math.floor(0xFFFFFFFF / 6) * 6;
+  while (true) {
+    crypto.getRandomValues(buf);
+    if (buf[0] < limit) return buf[0] % 6;
+  }
+}
+
+/* ============================================================
+   UTILS
+   ============================================================ */
+function genId() { return Math.random().toString(36).slice(2) + Date.now().toString(36); }
+function genCode() {
+  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  let c = ''; for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return c;
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function formatMoney(n) { return n.toLocaleString('vi-VN'); }
+
+/* ============================================================
+   LOCAL CHANNEL
+   ============================================================ */
+class LocalChannel {
+  constructor(code) {
+    this.code = code;
+    this.stateKey = 'baucua-state-' + code;
+    this.msgPrefix = 'baucua-msg-' + code + '-';
+    this.listeners = [];
+    window.addEventListener('storage', e => this.onStorage(e));
+  }
+  onStorage(e) {
+    if (!e.key) return;
+    if (e.key === this.stateKey && e.newValue) {
+      try { const state = JSON.parse(e.newValue); this.listeners.forEach(fn => fn({ type:'state', state })); } catch {}
+    } else if (e.key.startsWith(this.msgPrefix) && e.newValue) {
+      try { const msg = JSON.parse(e.newValue); this.listeners.forEach(fn => fn(msg)); } catch {}
+    }
+  }
+  on(fn) { this.listeners.push(fn); }
+  broadcastState(state) { try { localStorage.setItem(this.stateKey, JSON.stringify(state)); } catch {} }
+  sendAction(msg) {
+    const id = genId();
+    const key = this.msgPrefix + id;
+    try { localStorage.setItem(key, JSON.stringify({ ...msg, _key: key })); } catch {}
+  }
+  removeMsg(key) { if (key) { try { localStorage.removeItem(key); } catch {} } }
+  readState() {
+    try { const raw = localStorage.getItem(this.stateKey); return raw ? JSON.parse(raw) : null; } catch { return null; }
+  }
+}
+
+/* ============================================================
+   GAME
+   ============================================================ */
+class Game {
+  constructor() {
+    let id = sessionStorage.getItem('baucua-myId');
+    if (!id) { id = genId(); sessionStorage.setItem('baucua-myId', id); }
+    this.myId = id;
+    this.role = null;
+    this.code = null;
+    this.myName = '';
+    this.channel = null;
+    this.state = null;
+    this.error = null;
+    this.renderFn = null;
+    this.localBets = {}; // { symbol: amount } — pending, not synced
+    this.selectedChipIdx = 0;
+    this.rollingTimer = null;
+  }
+
+  onRender(fn) { this.renderFn = fn; }
+  emit() { if (this.renderFn) this.renderFn(this.state, this); }
+
+  createRoom(name, config) {
+    this.role = 'host';
+    this.code = genCode();
+    this.myName = name;
+    this.error = null;
+    sessionStorage.setItem('baucua-role', 'host');
+    sessionStorage.setItem('baucua-room', this.code);
+    sessionStorage.setItem('baucua-name', name);
+
+    this.channel = new LocalChannel(this.code);
+    this.channel.on(msg => this.onChannelMsg(msg));
+
+    this.state = {
+      code: this.code,
+      hostId: this.myId,
+      phase: 'lobby',
+      config: {
+        startCapital: config.startCapital,
+        totalRounds: config.totalRounds,
+      },
+      round: 1,
+      players: [this._newPlayer(this.myId, name, config.startCapital)],
+      dice: null,
+      _t: Date.now()
+    };
+    this._publish();
+  }
+
+  joinRoom(code, name) {
+    code = (code || '').toUpperCase().trim();
+    if (!/^[A-Z0-9]{6}$/.test(code)) { this.error = 'Mã phòng không hợp lệ (6 ký tự).'; this.emit(); return; }
+    const channel = new LocalChannel(code);
+    const existing = channel.readState();
+    if (!existing) { this.error = `Không tìm thấy phòng "${code}".`; this.emit(); return; }
+    this.role = 'client';
+    this.code = code;
+    this.myName = name;
+    this.error = null;
+    this.channel = channel;
+    this.state = existing;
+    sessionStorage.setItem('baucua-role', 'client');
+    sessionStorage.setItem('baucua-room', code);
+    sessionStorage.setItem('baucua-name', name);
+    this.channel.on(msg => this.onChannelMsg(msg));
+    this.emit();
+    this.channel.sendAction({ type: 'join', playerId: this.myId, name });
+  }
+
+  onChannelMsg(msg) {
+    if (this.role === 'host') {
+      if (msg.type === 'state') return;
+      this._handleAction(msg);
+    } else {
+      if (msg.type !== 'state') return;
+      this.state = msg.state;
+      this.emit();
+    }
+  }
+
+  action(msg) {
+    if (!msg || !msg.type) return;
+    msg.playerId = this.myId;
+    if (this.role === 'host') this._handleAction(msg);
+    else if (this.channel) this.channel.sendAction(msg);
+  }
+
+  _newPlayer(id, name, money) {
+    return { id, name, money, locked: false, lockedBets: null, lastResult: null, startMoney: money };
+  }
+
+  _handleAction(msg) {
+    if (!this.state) return;
+    const s = this.state;
+    if (msg._key) this.channel.removeMsg(msg._key);
+    const t = msg.type;
+
+    if (t === 'join') {
+      if (s.phase !== 'lobby') return this._publish();
+      if (s.players.find(p => p.id === msg.playerId)) return this._publish();
+      if (s.players.length >= 12) return this._publish();
+      const nm = String(msg.name || 'Player').trim().slice(0, 16) || 'Player';
+      s.players.push(this._newPlayer(msg.playerId, nm, s.config.startCapital));
+    }
+    else if (t === 'start') {
+      if (s.hostId !== msg.playerId || s.phase !== 'lobby') return this._publish();
+      if (s.players.length < 1) return this._publish();
+      s.phase = 'betting';
+      s.round = 1;
+      s.players.forEach(p => { p.locked = false; p.lockedBets = null; p.lastResult = null; });
+    }
+    else if (t === 'lock') {
+      if (s.phase !== 'betting') return this._publish();
+      const p = s.players.find(x => x.id === msg.playerId);
+      if (!p || p.locked) return this._publish();
+      const bets = msg.bets || {};
+      let total = 0;
+      const cleanBets = {};
+      for (const sym in bets) {
+        const amt = Math.floor(Number(bets[sym]) || 0);
+        if (amt > 0 && SYMBOL_MAP[sym]) { cleanBets[sym] = amt; total += amt; }
+      }
+      if (total > p.money) return this._publish(); // reject
+      p.money -= total;
+      p.lockedBets = cleanBets;
+      p.locked = true;
+      this._publish();
+      if (s.players.every(x => x.locked)) this._startRoll(s);
+    }
+    else if (t === 'forceRoll') {
+      if (s.hostId !== msg.playerId || s.phase !== 'betting') return this._publish();
+      // auto-lock unlocked players with empty bets
+      s.players.forEach(p => {
+        if (!p.locked) { p.locked = true; p.lockedBets = {}; }
+      });
+      this._startRoll(s);
+    }
+    else if (t === 'nextRound') {
+      if (s.hostId !== msg.playerId || s.phase !== 'result') return this._publish();
+      if (s.round >= s.config.totalRounds) {
+        s.phase = 'end';
+      } else {
+        s.round++;
+        s.phase = 'betting';
+        s.players.forEach(p => { p.locked = false; p.lockedBets = null; p.lastResult = null; });
+      }
+    }
+    else if (t === 'restart') {
+      if (s.hostId !== msg.playerId) return this._publish();
+      s.phase = 'lobby';
+      s.round = 1;
+      s.dice = null;
+      s.players.forEach(p => {
+        p.money = s.config.startCapital;
+        p.locked = false;
+        p.lockedBets = null;
+        p.lastResult = null;
+      });
+    }
+
+    this._publish();
+  }
+
+  _startRoll(s) {
+    // Compute dice fairly
+    s.dice = [fairDie(), fairDie(), fairDie()];
+    const counts = {};
+    s.dice.forEach(d => counts[d] = (counts[d] || 0) + 1);
+
+    // Compute results (do NOT apply money yet — apply at result transition)
+    s.players.forEach(p => {
+      const bets = p.lockedBets || {};
+      const betTotal = Object.values(bets).reduce((a,b) => a+b, 0);
+      let payout = 0;
+      const breakdown = {};
+      SYMBOLS.forEach((sym, idx) => {
+        const bet = bets[sym.id] || 0;
+        if (bet <= 0) return;
+        const cnt = counts[idx] || 0;
+        const win = cnt > 0 ? bet * (cnt + 1) : 0;
+        breakdown[sym.id] = { bet, cnt, win };
+        payout += win;
+      });
+      p.lastResult = { betTotal, payout, net: payout - betTotal, breakdown };
+    });
+
+    s.phase = 'rolling';
+    this._publish();
+
+    // After 2s, apply payouts and transition to result
+    if (this.rollingTimer) clearTimeout(this.rollingTimer);
+    this.rollingTimer = setTimeout(() => {
+      if (!this.state || this.state.phase !== 'rolling') return;
+      const st = this.state;
+      st.players.forEach(p => {
+        if (p.lastResult) p.money += p.lastResult.payout;
+        p.lockedBets = null;
+        p.locked = false;
+      });
+      st.phase = 'result';
+      this._publish();
+      this.rollingTimer = null;
+    }, 2200);
+  }
+
+  _publish() {
+    if (this.role !== 'host' || !this.state) return;
+    this.state._t = Date.now();
+    this.channel.broadcastState(this.state);
+    this.emit();
+  }
+
+  leave() {
+    if (this.channel && this.role === 'client') {
+      this.channel.sendAction({ type: 'leave', playerId: this.myId });
+    }
+    if (this.rollingTimer) clearTimeout(this.rollingTimer);
+    sessionStorage.removeItem('baucua-role');
+    sessionStorage.removeItem('baucua-room');
+    sessionStorage.removeItem('baucua-name');
+    location.reload();
+  }
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+const game = new Game();
+let diceAnimInterval = null;
+
+function stopDiceAnim() {
+  if (diceAnimInterval) { clearInterval(diceAnimInterval); diceAnimInterval = null; }
+}
+
+function render(state, g) {
+  const app = document.getElementById('app');
+  const leaveBtn = document.getElementById('btn-leave');
+  stopDiceAnim();
+
+  if (g.error) {
+    app.innerHTML = `<div class="error"><h2>⚠️ Lỗi</h2><p>${esc(g.error)}</p><button class="btn btn--primary" onclick="location.reload()">← Quay lại</button></div>`;
+    leaveBtn.style.display = 'none';
+    return;
+  }
+
+  if (!state) {
+    if (g.role === 'client') {
+      app.innerHTML = `<div class="loading">Đang kết nối phòng...</div>`;
+      leaveBtn.style.display = '';
+    } else {
+      app.innerHTML = renderEntry();
+      bindEntryEvents(app, g);
+      leaveBtn.style.display = 'none';
+    }
+    return;
+  }
+
+  leaveBtn.style.display = '';
+  const me = state.players.find(p => p.id === g.myId);
+
+  if (!me && state.phase !== 'lobby') {
+    app.innerHTML = `<div class="error"><h2>🚫 Bạn không có trong phòng</h2><p>Phiên chơi của bạn đã mất.</p><button class="btn btn--primary" onclick="location.reload()">← Quay lại</button></div>`;
+    return;
+  }
+
+  if (state.phase === 'lobby') {
+    app.innerHTML = renderLobby(state, g);
+    bindLobbyEvents(app, g, state);
+  } else {
+    app.innerHTML = renderGame(state, g);
+    bindGameEvents(app, g, state);
+  }
+}
+
+/* ============================================================
+   ENTRY
+   ============================================================ */
+function renderEntry() {
+  return `
+    <div class="entry">
+      <div class="entry__header">
+        <div class="entry__emoji">🎲</div>
+        <h1 class="entry__title">BẦU CUA TÔM CÁ</h1>
+        <p class="entry__sub">Trò chơi dân gian Việt Nam · Dealer công bằng · Chơi nhóm vui</p>
+      </div>
+      <div class="entry__name-row">
+        <label class="entry__label" for="entry-name">Tên của bạn</label>
+        <input type="text" id="entry-name" class="input" placeholder="Nhập tên..." maxlength="16" autocomplete="off">
+      </div>
+      <div class="entry__cards">
+        <div class="entry__card">
+          <div class="entry__card-title"><span>🏠</span> Tạo phòng mới</div>
+          <p class="entry__card-desc">Bạn là chủ phòng. Cấu hình vốn và số vòng, chia sẻ mã cho bạn bè.</p>
+          <div class="config">
+            <div class="config__field">
+              <label class="config__label" for="cfg-capital">Vốn ban đầu</label>
+              <select id="cfg-capital" class="config__select">
+                <option value="500">500</option>
+                <option value="1000" selected>1.000</option>
+                <option value="2000">2.000</option>
+                <option value="5000">5.000</option>
+                <option value="10000">10.000</option>
+                <option value="50000">50.000</option>
+              </select>
+            </div>
+            <div class="config__field">
+              <label class="config__label" for="cfg-rounds">Số vòng</label>
+              <div class="slider-row">
+                <input type="range" id="cfg-rounds" min="10" max="20" value="15" step="1">
+                <span class="slider-val" id="cfg-rounds-val">15</span>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn--primary" id="btn-create">🎲 Tạo phòng</button>
+        </div>
+        <div class="entry__card">
+          <div class="entry__card-title"><span>🔑</span> Vào phòng có sẵn</div>
+          <p class="entry__card-desc">Nhập mã phòng 6 ký tự để tham gia.</p>
+          <input type="text" id="entry-code" class="input input--code" placeholder="ABC123" maxlength="6" autocomplete="off">
+          <button class="btn btn--secondary" id="btn-join">Vào phòng</button>
+        </div>
+      </div>
+      <p class="entry__tip">
+        💡 Dealer (nhà cái) có vốn vô hạn, xúc xắc random công bằng bằng <code>crypto</code>.<br>
+        Mở nhiều tab trên cùng trình duyệt để nhiều người chơi. Tab tạo phòng là host.
+      </p>
+    </div>`;
+}
+
+function bindEntryEvents(app, g) {
+  const nameInput = app.querySelector('#entry-name');
+  const codeInput = app.querySelector('#entry-code');
+  const roundsInput = app.querySelector('#cfg-rounds');
+  const roundsVal = app.querySelector('#cfg-rounds-val');
+  nameInput.focus();
+
+  roundsInput.addEventListener('input', () => { roundsVal.textContent = roundsInput.value; });
+
+  const tryCreate = () => {
+    const name = nameInput.value.trim();
+    if (!name) { nameInput.classList.add('input--error'); nameInput.focus(); return; }
+    const config = {
+      startCapital: parseInt(app.querySelector('#cfg-capital').value, 10),
+      totalRounds: parseInt(roundsInput.value, 10),
+    };
+    Sound.lock();
+    g.createRoom(name, config);
+  };
+  const tryJoin = () => {
+    const name = nameInput.value.trim();
+    const code = codeInput.value.trim().toUpperCase();
+    let ok = true;
+    if (!name) { nameInput.classList.add('input--error'); ok = false; }
+    if (!/^[A-Z0-9]{6}$/.test(code)) { codeInput.classList.add('input--error'); ok = false; }
+    if (!ok) return;
+    Sound.lock();
+    g.joinRoom(code, name);
+  };
+
+  app.querySelector('#btn-create').addEventListener('click', tryCreate);
+  app.querySelector('#btn-join').addEventListener('click', tryJoin);
+  nameInput.addEventListener('input', () => nameInput.classList.remove('input--error'));
+  codeInput.addEventListener('input', () => codeInput.classList.remove('input--error'));
+  nameInput.addEventListener('keydown', e => { if (e.key === 'Enter') codeInput.focus(); });
+  codeInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryJoin(); });
+}
+
+/* ============================================================
+   LOBBY
+   ============================================================ */
+function renderLobby(state, g) {
+  const isHost = state.hostId === g.myId;
+  const canStart = state.players.length >= 1;
+
+  return `
+    <div class="lobby">
+      <div class="lobby__header">
+        <h1 class="lobby__title">🏠 Phòng chờ</h1>
+        <div class="lobby__code-wrap">
+          <span class="lobby__code-label">Mã phòng</span>
+          <span class="lobby__code" id="room-code">${esc(state.code)}</span>
+          <button class="btn btn--small" id="btn-copy">Sao chép</button>
+        </div>
+        <div class="lobby__config">
+          <div class="lobby__config-item">💰 Vốn ban đầu: <b>${formatMoney(state.config.startCapital)}</b></div>
+          <div class="lobby__config-item">🔄 Số vòng: <b>${state.config.totalRounds}</b></div>
+        </div>
+      </div>
+      <div class="lobby__players">
+        <div class="lobby__players-header">
+          <h2>Người chơi (${state.players.length}/12)</h2>
+          <span class="lobby__min ${canStart ? 'is-ok' : ''}">
+            ${canStart ? '✓ Sẵn sàng bắt đầu' : 'Cần thêm người'}
+          </span>
+        </div>
+        <div class="lobby__players-grid">
+          ${state.players.map((p, i) => `
+            <div class="lobby__player ${p.id === g.myId ? 'is-me' : ''}">
+              <span class="lobby__player-avatar" style="--i:${i}">${esc((p.name || '?')[0].toUpperCase())}</span>
+              <span class="lobby__player-name">${esc(p.name)}${p.id === state.hostId ? ' 👑' : ''}</span>
+              ${p.id === g.myId ? '<span class="lobby__player-you">Bạn</span>' : ''}
+            </div>
+          `).join('')}
+        </div>
+      </div>
+      <div class="lobby__actions">
+        ${isHost
+          ? `<button class="btn btn--primary btn--lg" id="btn-start">🚀 Bắt đầu game</button>`
+          : `<p class="lobby__waiting">Đang chờ chủ phòng bắt đầu...</p>`}
+      </div>
+    </div>`;
+}
+
+function bindLobbyEvents(app, g, state) {
+  app.querySelector('#btn-copy').addEventListener('click', () => {
+    const code = state.code;
+    const btn = app.querySelector('#btn-copy');
+    const done = () => { const orig = 'Sao chép'; btn.textContent = '✓ Đã chép'; setTimeout(() => { if (btn.textContent === '✓ Đã chép') btn.textContent = orig; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done).catch(done);
+    else { const ta = document.createElement('textarea'); ta.value = code; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch {} document.body.removeChild(ta); done(); }
+  });
+  const sb = app.querySelector('#btn-start');
+  if (sb) sb.addEventListener('click', () => g.action({ type: 'start' }));
+}
+
+/* ============================================================
+   GAME
+   ============================================================ */
+function renderGame(state, g) {
+  const me = state.players.find(p => p.id === g.myId);
+  const header = `
+    <div class="game__header">
+      <div class="game__title"><span>🎲</span>BẦU CUA</div>
+      <div class="game__center">
+        Vòng ${state.round} / ${state.config.totalRounds}
+        <small>${phaseLabel(state.phase)}</small>
+      </div>
+      <div class="game__money">
+        <span class="game__money-label">Ví của bạn</span>
+        <span class="game__money-value" id="money-display">${formatMoney(me.money + sumLocalBets(g))}</span>
+      </div>
+    </div>`;
+
+  let content = '';
+  if (state.phase === 'betting') content = renderBetting(state, g, me);
+  else if (state.phase === 'rolling') content = renderRolling(state, g, me);
+  else if (state.phase === 'result') content = renderResult(state, g, me);
+  else if (state.phase === 'end') content = renderEnd(state, g, me);
+
+  return `<div class="game">${header}${renderPlayerStrip(state, g)}${content}</div>`;
+}
+
+function phaseLabel(p) {
+  return { lobby:'Chờ', betting:'Đặt cược', rolling:'Đang lắc xúc xắc', result:'Kết quả', end:'Kết thúc' }[p] || p;
+}
+
+function sumLocalBets(g) {
+  return Object.values(g.localBets || {}).reduce((a,b) => a + b, 0);
+}
+
+function renderPlayerStrip(state, g) {
+  return `
+    <div class="player-strip">
+      ${state.players.map(p => {
+        const isMe = p.id === g.myId;
+        const betNow = isMe && state.phase === 'betting' ? sumLocalBets(g) : 0;
+        const displayMoney = p.money + (isMe ? betNow : 0);
+        return `
+          <div class="p-strip-item ${isMe ? 'is-me' : ''} ${p.locked ? 'is-locked' : ''}">
+            <span class="p-strip-name">${esc(p.name)}${p.id === state.hostId ? ' 👑' : ''}</span>
+            <span class="p-strip-money">💰 ${formatMoney(displayMoney)}</span>
+            <span class="p-strip-status">${p.locked ? '✓ Đã khoá' : '⏳ Chờ cược'}</span>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+/* ============================================================
+   BETTING
+   ============================================================ */
+function getChips(startCapital) {
+  return [
+    Math.max(1, Math.round(startCapital / 50)),
+    Math.max(1, Math.round(startCapital / 20)),
+    Math.max(1, Math.round(startCapital / 10)),
+    Math.max(1, Math.round(startCapital / 4)),
+  ];
+}
+
+function renderBetting(state, g, me) {
+  const chips = getChips(state.config.startCapital);
+  if (g.selectedChipIdx >= chips.length) g.selectedChipIdx = 0;
+  const selectedChip = chips[g.selectedChipIdx];
+  const localTotal = sumLocalBets(g);
+  const available = me.money; // money already reduced by locked bets; pending bets don't deduct yet
+  const canBet = available >= selectedChip;
+  const allLocked = state.players.every(p => p.locked);
+  const myLocked = me.locked;
+
+  return `
+    <div class="phase phase--betting">
+      <div class="phase__title">
+        <h2>🎯 Đặt cược</h2>
+        <p>Chọn biểu tượng để đặt cược. Mỗi xúc xắc trùng sẽ trả thưởng bội số.</p>
+      </div>
+      <div class="symbols">
+        ${SYMBOLS.map(sym => {
+          const bet = g.localBets[sym.id] || 0;
+          const canAdd = !myLocked && available >= selectedChip;
+          return `
+            <div class="symbol ${bet > 0 ? 'has-bet' : ''} ${!canAdd && !myLocked ? 'is-disabled' : ''}"
+                 data-sym="${sym.id}" style="--sym-color:${sym.color}"
+                 role="button" tabindex="0"
+                 aria-label="Đặt cược vào ${sym.name}${bet ? ', đang cược ' + formatMoney(bet) : ''}">
+              <div class="symbol__bg"></div>
+              <span class="symbol__emoji">${sym.emoji}</span>
+              <span class="symbol__name">${sym.name}</span>
+              <span class="symbol__bet">${formatMoney(bet)}</span>
+              ${bet > 0 ? `<button class="symbol__sub" data-remove="${sym.id}" aria-label="Giảm cược ${sym.name}">−</button>` : ''}
+            </div>`;
+        }).join('')}
+      </div>
+
+      ${!myLocked ? `
+        <div class="chips-bar">
+          <span class="chips-bar__label">Chip:</span>
+          ${chips.map((c, i) => `
+            <button class="chip ${i === g.selectedChipIdx ? 'is-active' : ''}" data-chip="${i}">${formatMoney(c)}</button>
+          `).join('')}
+        </div>
+
+        <div class="total-bar">
+          <div class="total-bar__info">
+            <div class="total-bar__item">
+              <span class="total-bar__label">Tổng cược</span>
+              <span class="total-bar__value">${formatMoney(localTotal)}</span>
+            </div>
+            <div class="total-bar__item">
+              <span class="total-bar__label">Còn lại</span>
+              <span class="total-bar__value ${available - localTotal <= 0 ? 'total-bar__value--danger' : ''}">${formatMoney(Math.max(0, available - localTotal))}</span>
+            </div>
+            ${localTotal > 0 ? `<div class="total-bar__item">
+              <span class="total-bar__label">Cược tối đa thắng</span>
+              <span class="total-bar__value total-bar__value--green">${formatMoney(localTotal * 3)}</span>
+            </div>` : ''}
+          </div>
+          <div class="total-bar__actions">
+            <button class="btn btn--small" id="btn-clear" ${localTotal === 0 ? 'disabled' : ''}>Xoá hết</button>
+            <button class="btn btn--primary btn--small" id="btn-lock">🔒 KHOÁ CƯỢC</button>
+          </div>
+        </div>
+      ` : `
+        <div class="total-bar">
+          <div class="total-bar__info">
+            <div class="total-bar__item">
+              <span class="total-bar__label">Trạng thái</span>
+              <span class="total-bar__value total-bar__value--green">✓ Đã khoá cược</span>
+            </div>
+            ${me.lockedBets && Object.keys(me.lockedBets).length > 0
+              ? `<div class="total-bar__item">
+                  <span class="total-bar__label">Bạn đã cược</span>
+                  <span class="total-bar__value">${formatMoney(Object.values(me.lockedBets).reduce((a,b)=>a+b,0))}</span>
+                </div>`
+              : `<div class="total-bar__item">
+                  <span class="total-bar__label">Bạn đã cược</span>
+                  <span class="total-bar__value">0 (bỏ vòng)</span>
+                </div>`}
+          </div>
+          <div class="total-bar__actions">
+            <span style="color:var(--text-muted);font-size:0.88rem">Chờ người khác khoá...</span>
+          </div>
+        </div>
+      `}
+
+      ${state.hostId === g.myId && !allLocked ? `
+        <div class="force-roll">
+          <span>⚠️ Có người chưa khoá cược</span>
+          <button class="btn btn--danger btn--small" id="btn-force">Buộc quay</button>
+        </div>
+      ` : ''}
+    </div>`;
+}
+
+/* ============================================================
+   ROLLING
+   ============================================================ */
+function renderRolling(state, g, me) {
+  const dice = state.dice; // final dice already computed but hidden
+  const diceFaces = SYMBOLS;
+
+  // Start animation
+  setTimeout(() => {
+    if (!diceAnimInterval) {
+      diceAnimInterval = setInterval(() => {
+        document.querySelectorAll('.dice').forEach((el, i) => {
+          const randSym = diceFaces[Math.floor(Math.random() * 6)];
+          const face = el.querySelector('.dice__face');
+          if (face) face.textContent = randSym.emoji;
+        });
+      }, 90);
+    }
+  }, 0);
+
+  return `
+    <div class="phase phase--rolling">
+      <div class="phase__title">
+        <h2>🎲 Đang lắc xúc xắc...</h2>
+        <p>Dealer đang lắc 3 xúc xắc — chờ chút nhé!</p>
+      </div>
+      <div class="dice-stage">
+        <div class="dice dice--1 is-rolling"><span class="dice__face">🎃</span></div>
+        <div class="dice dice--2 is-rolling"><span class="dice__face">🦀</span></div>
+        <div class="dice dice--3 is-rolling"><span class="dice__face">🦐</span></div>
+      </div>
+      <p class="rolling-text">Kết quả sẽ hiện ra sau giây lát...</p>
+    </div>`;
+}
+
+/* ============================================================
+   RESULT
+   ============================================================ */
+function renderResult(state, g, me) {
+  const isHost = state.hostId === g.myId;
+  const dice = state.dice || [];
+  const counts = {};
+  dice.forEach(d => counts[d] = (counts[d] || 0) + 1);
+
+  const r = me.lastResult || { betTotal:0, payout:0, net:0, breakdown:{} };
+  const netClass = r.net > 0 ? 'is-win' : r.net < 0 ? 'is-lose' : 'is-neutral';
+  const isBigWin = r.net > 0 && r.net >= r.betTotal * 2;
+
+  // play sound once
+  if (!g._resultSoundPlayed) {
+    g._resultSoundPlayed = true;
+    if (r.net > 0) { isBigWin ? Sound.bigWin() : Sound.win(); }
+    else if (r.net < 0) Sound.lose();
+    setTimeout(() => { g._resultSoundPlayed = false; }, 3000);
+  }
+
+  // Breakdown rows
+  const breakdownRows = SYMBOLS.map(sym => {
+    const bd = r.breakdown[sym.id];
+    if (!bd) return '';
+    const winClass = bd.win > 0 ? 'is-win' : 'is-lose';
+    const net = bd.win - bd.bet;
+    return `
+      <div class="result__row ${winClass}">
+        <span class="result__row-emoji">${sym.emoji}</span>
+        <span class="result__row-name">${sym.name}</span>
+        <span class="result__row-count">×${bd.cnt}</span>
+        <span class="result__row-win">${net > 0 ? '+' : ''}${formatMoney(net)}</span>
+      </div>`;
+  }).join('');
+
+  // Other players' results
+  const others = state.players.filter(p => p.id !== g.myId);
+  const othersRows = others.map(p => {
+    const pr = p.lastResult;
+    if (!pr) return '';
+    const cls = pr.net > 0 ? 'is-win' : pr.net < 0 ? 'is-lose' : '';
+    return `
+      <div class="result__other">
+        <span class="result__other-name">${esc(p.name)}</span>
+        <span class="result__other-net ${cls}">${pr.net > 0 ? '+' : ''}${formatMoney(pr.net)}</span>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="phase phase--result">
+      <div class="result">
+        <div class="result__header">
+          <h2 class="result__title">🎲 Kết quả vòng ${state.round}</h2>
+        </div>
+        <div class="result__dice-row">
+          ${dice.map((d, i) => {
+            const sym = SYMBOLS[d];
+            return `<div class="result__dice"><span class="result__dice-face">${sym.emoji}</span></div>`;
+          }).join('')}
+        </div>
+
+        <div class="result__breakdown-title">Chi tiết cược của bạn</div>
+        ${breakdownRows || '<p style="color:var(--text-muted);text-align:center;padding:16px;font-size:0.9rem">Bạn đã bỏ vòng này.</p>'}
+        <div class="result__total">
+          <span class="result__total-label">Tổng kết vòng</span>
+          <span class="result__total-value ${netClass}">${r.net > 0 ? '+' : ''}${formatMoney(r.net)}</span>
+        </div>
+
+        ${others.length > 0 && othersRows ? `
+          <div class="result__breakdown-title">Kết quả người khác</div>
+          <div class="result__others">${othersRows}</div>
+        ` : ''}
+
+        <div class="result__actions">
+          ${isHost
+            ? `<button class="btn btn--primary btn--lg" id="btn-next">
+                ${state.round >= state.config.totalRounds ? '🏁 Xem xếp hạng' : '➡️ Vòng tiếp theo'}
+              </button>`
+            : `<p class="result__waiting">Đang chờ chủ phòng tiếp tục...</p>`}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   END
+   ============================================================ */
+function renderEnd(state, g, me) {
+  const isHost = state.hostId === g.myId;
+  const ranked = [...state.players].sort((a, b) => b.money - a.money);
+  const winner = ranked[0];
+  const iWon = winner.id === g.myId;
+
+  if (!g._endSoundPlayed) {
+    g._endSoundPlayed = true;
+    iWon ? Sound.bigWin() : Sound.win();
+    setTimeout(() => { g._endSoundPlayed = false; }, 3000);
+  }
+
+  return `
+    <div class="phase phase--end">
+      <div class="end-banner">
+        <div class="end-banner__icon">${iWon ? '🏆' : '🎉'}</div>
+        <h1 class="end-banner__title">${iWon ? 'BẠN THẮNG!' : 'KẾT THÚC!'}</h1>
+        <p class="end-banner__winner">Người thắng cuộc: <b>${esc(winner.name)}</b></p>
+        <p class="end-banner__sub">Với ${formatMoney(winner.money)} sau ${state.config.totalRounds} vòng</p>
+      </div>
+
+      <div class="ranking">
+        <h2 class="ranking__title">🏅 Bảng xếp hạng</h2>
+        <div class="ranking__list">
+          ${ranked.map((p, i) => {
+            const delta = p.money - p.startMoney;
+            const deltaClass = delta > 0 ? 'is-win' : delta < 0 ? 'is-lose' : '';
+            return `
+              <div class="rank-item ${i === 0 ? 'is-first' : ''}">
+                <span class="rank-item__rank">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i+1}</span>
+                <span class="rank-item__name">${esc(p.name)}${p.id === g.myId ? ' (Bạn)' : ''}${p.id === state.hostId ? ' 👑' : ''}<small>Bắt đầu: ${formatMoney(p.startMoney)}</small></span>
+                <span class="rank-item__money">${formatMoney(p.money)}</span>
+                <span class="rank-item__delta ${deltaClass}">${delta > 0 ? '+' : ''}${formatMoney(delta)}</span>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      ${isHost ? `
+        <div class="end-actions">
+          <button class="btn btn--primary btn--lg" id="btn-restart" style="max-width:320px;margin:0 auto">🔄 Chơi lại</button>
+        </div>
+      ` : `<p style="text-align:center;color:var(--text-muted);padding:16px">Đang chờ chủ phòng chơi lại...</p>`}
+    </div>`;
+}
+
+/* ============================================================
+   BIND GAME EVENTS
+   ============================================================ */
+function bindGameEvents(app, g, state) {
+  const me = state.players.find(p => p.id === g.myId);
+
+  if (state.phase === 'betting') {
+    const chips = getChips(state.config.startCapital);
+
+    // Chip select
+    app.querySelectorAll('.chip').forEach(el => {
+      el.addEventListener('click', () => {
+        g.selectedChipIdx = parseInt(el.dataset.chip, 10);
+        g.emit();
+      });
+    });
+
+    // Symbol click → add bet
+    app.querySelectorAll('.symbol').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target.closest('.symbol__sub')) return;
+        const symId = el.dataset.sym;
+        if (!symId || me.locked) return;
+        const chip = chips[g.selectedChipIdx] || 1;
+        const totalNow = sumLocalBets(g);
+        if (totalNow + chip > me.money) { Sound.error(); return; }
+        g.localBets[symId] = (g.localBets[symId] || 0) + chip;
+        Sound.chip();
+        g.emit();
+      });
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+      });
+    });
+
+    // Symbol subtract
+    app.querySelectorAll('.symbol__sub').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const symId = el.dataset.remove;
+        if (!symId || me.locked) return;
+        const chip = chips[g.selectedChipIdx] || 1;
+        const cur = g.localBets[symId] || 0;
+        if (cur <= 0) return;
+        const subtract = Math.min(chip, cur);
+        g.localBets[symId] = cur - subtract;
+        if (g.localBets[symId] === 0) delete g.localBets[symId];
+        Sound.chip();
+        g.emit();
+      });
+    });
+
+    // Clear
+    const clearBtn = app.querySelector('#btn-clear');
+    if (clearBtn) clearBtn.addEventListener('click', () => {
+      g.localBets = {};
+      Sound.chip();
+      g.emit();
+    });
+
+    // Lock
+    const lockBtn = app.querySelector('#btn-lock');
+    if (lockBtn) lockBtn.addEventListener('click', () => {
+      const total = sumLocalBets(g);
+      if (total > me.money) { Sound.error(); return; }
+      Sound.lock();
+      g.action({ type: 'lock', bets: { ...g.localBets } });
+      g.localBets = {};
+    });
+
+    // Force roll (host only)
+    const forceBtn = app.querySelector('#btn-force');
+    if (forceBtn) forceBtn.addEventListener('click', () => {
+      if (confirm('Buộc quay bây giờ? Người chưa khoá sẽ bị bỏ qua vòng này.')) {
+        g.action({ type: 'forceRoll' });
+      }
+    });
+  }
+
+  if (state.phase === 'result') {
+    const nextBtn = app.querySelector('#btn-next');
+    if (nextBtn) nextBtn.addEventListener('click', () => {
+      Sound.click();
+      g.action({ type: 'nextRound' });
+    });
+  }
+
+  if (state.phase === 'end') {
+    const restartBtn = app.querySelector('#btn-restart');
+    if (restartBtn) restartBtn.addEventListener('click', () => {
+      Sound.click();
+      g.action({ type: 'restart' });
+    });
+  }
+}
+
+/* ============================================================
+   LEAVE + AUTO REJOIN
+   ============================================================ */
+document.getElementById('btn-leave').addEventListener('click', () => {
+  if (confirm('Rời phòng và quay lại màn hình chính?')) game.leave();
+});
+
+game.onRender(render);
+
+(function autoRejoin() {
+  const role = sessionStorage.getItem('baucua-role');
+  const room = sessionStorage.getItem('baucua-room');
+  const name = sessionStorage.getItem('baucua-name');
+  if (!role || !room || !name) { game.emit(); return; }
+  if (role === 'host') {
+    const channel = new LocalChannel(room);
+    const existing = channel.readState();
+    if (existing && existing.hostId === game.myId) {
+      game.role = 'host';
+      game.code = room;
+      game.myName = name;
+      game.channel = channel;
+      game.channel.on(msg => game.onChannelMsg(msg));
+      game.state = existing;
+      game.emit();
+      return;
+    }
+  }
+  if (role === 'client') { game.joinRoom(room, name); return; }
+  game.emit();
+})();
+</script>
+</body>
+</html>
