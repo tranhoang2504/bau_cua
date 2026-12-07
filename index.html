@@ -6,10 +6,6 @@
 <title>Bầu Cua Tôm Cá — Online</title>
 <meta name="description" content="Bầu Cua Tôm Cá online — Chơi nhóm qua mã phòng, xúc xắc công bằng, vốn 100k-1 triệu.">
 <meta name="theme-color" content="#1a0f0a">
-<meta property="og:title" content="Bầu Cua Tôm Cá — Online">
-<meta property="og:description" content="Chơi Bầu Cua cùng bạn bè mọi lúc mọi nơi!">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFD700'/%3E%3Ctext x='50' y='76' font-size='68' text-anchor='middle' fill='%231a0f0a' font-family='sans-serif' font-weight='bold'%3E%3F%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,22 +26,9 @@
   --glow-red:0 0 32px rgba(230,57,70,0.25);
 }
 html{scroll-behavior:smooth}
-body{
-  font-family:var(--font-body);background:var(--bg);color:var(--text);
-  line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
-}
-body::before{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background:
-    radial-gradient(ellipse 60% 40% at 15% 0%,rgba(255,215,0,0.09),transparent 60%),
-    radial-gradient(ellipse 50% 40% at 85% 100%,rgba(230,57,70,0.1),transparent 60%),
-    radial-gradient(ellipse 40% 30% at 50% 50%,rgba(255,140,66,0.05),transparent 60%);
-}
-body::after{
-  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
-  background-image:radial-gradient(circle,rgba(255,215,0,0.05) 1px,transparent 1px);
-  background-size:32px 32px;opacity:0.7;
-}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.55;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 15% 0%,rgba(255,215,0,0.09),transparent 60%),radial-gradient(ellipse 50% 40% at 85% 100%,rgba(230,57,70,0.1),transparent 60%),radial-gradient(ellipse 40% 30% at 50% 50%,rgba(255,140,66,0.05),transparent 60%)}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,215,0,0.05) 1px,transparent 1px);background-size:32px 32px;opacity:0.7}
 #app{position:relative;z-index:1;min-height:100vh;padding:20px 16px}
 h1,h2,h3{font-family:var(--font-head);line-height:1.15;font-weight:700}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -154,44 +137,15 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 .phase__title p{color:var(--text-muted);font-size:0.9rem}
 
 /* === BẦU CUA BOARD 3×2 === */
-.symbols{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-bottom:20px;
-  padding:18px;
-  background:linear-gradient(135deg,rgba(58,37,26,0.6),rgba(42,26,18,0.8));
-  border:2px solid var(--gold-dim);
-  border-radius:22px;
-  box-shadow:inset 0 2px 8px rgba(0,0,0,0.4),0 10px 30px rgba(0,0,0,0.3);
-  position:relative;
-}
-.symbols::before{
-  content:'';position:absolute;inset:6px;border-radius:16px;
-  border:1px dashed rgba(255,215,0,0.15);pointer-events:none;
-}
-.symbol{
-  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  padding:16px 8px;border-radius:16px;
-  background:linear-gradient(160deg,var(--sym-color) 0%,color-mix(in srgb,var(--sym-color) 60%,#000) 100%);
-  border:2.5px solid rgba(255,255,255,0.15);
-  cursor:pointer;user-select:none;overflow:hidden;
-  transition:all 0.2s var(--ease);
-  min-height:120px;
-  box-shadow:
-    inset 0 2px 0 rgba(255,255,255,0.3),
-    inset 0 -3px 8px rgba(0,0,0,0.3),
-    0 6px 16px rgba(0,0,0,0.4);
-}
-.symbol::before{
-  content:'';position:absolute;inset:0;
-  background:radial-gradient(circle at 50% 20%,rgba(255,255,255,0.35),transparent 60%);
-  pointer-events:none;
-}
+.symbols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px;padding:18px;background:linear-gradient(135deg,rgba(58,37,26,0.6),rgba(42,26,18,0.8));border:2px solid var(--gold-dim);border-radius:22px;box-shadow:inset 0 2px 8px rgba(0,0,0,0.4),0 10px 30px rgba(0,0,0,0.3);position:relative}
+.symbols::before{content:'';position:absolute;inset:6px;border-radius:16px;border:1px dashed rgba(255,215,0,0.15);pointer-events:none}
+.symbol{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px 8px;border-radius:16px;background:linear-gradient(160deg,var(--sym-color) 0%,color-mix(in srgb,var(--sym-color) 60%,#000) 100%);border:2.5px solid rgba(255,255,255,0.15);cursor:pointer;user-select:none;overflow:hidden;transition:all 0.2s var(--ease);min-height:130px;box-shadow:inset 0 2px 0 rgba(255,255,255,0.3),inset 0 -3px 8px rgba(0,0,0,0.3),0 6px 16px rgba(0,0,0,0.4)}
+.symbol::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 20%,rgba(255,255,255,0.35),transparent 60%);pointer-events:none}
 .symbol:hover:not(.is-disabled){transform:translateY(-4px) scale(1.02);border-color:var(--gold);box-shadow:inset 0 2px 0 rgba(255,255,255,0.3),inset 0 -3px 8px rgba(0,0,0,0.3),0 12px 28px rgba(0,0,0,0.5),0 0 24px rgba(255,215,0,0.3)}
 .symbol:active:not(.is-disabled){transform:translateY(-1px) scale(1.01)}
 .symbol.is-disabled{cursor:not-allowed;opacity:0.55;filter:grayscale(0.5)}
-.symbol__emoji{font-size:2.8rem;line-height:1;position:relative;z-index:1;filter:drop-shadow(0 3px 6px rgba(0,0,0,0.4))}
+.symbol__art{width:72px;height:72px;position:relative;z-index:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,0.45))}
+.symbol__art svg{width:100%;height:100%;display:block}
 .symbol__name{font-family:var(--font-head);font-weight:800;font-size:0.92rem;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,0.5);position:relative;z-index:1;letter-spacing:0.02em}
 .symbol__bet{display:none;position:relative;z-index:1;padding:3px 12px;border-radius:999px;background:linear-gradient(135deg,var(--gold),var(--gold-h));color:#1a0f0a;font-family:var(--font-head);font-weight:800;font-size:0.85rem;box-shadow:0 3px 8px rgba(0,0,0,0.4),0 0 12px rgba(255,215,0,0.5);animation:popIn 0.25s var(--ease)}
 .symbol.has-bet{border-color:var(--gold);box-shadow:inset 0 2px 0 rgba(255,255,255,0.3),inset 0 -3px 8px rgba(0,0,0,0.3),0 6px 16px rgba(0,0,0,0.4),0 0 20px rgba(255,215,0,0.4)}
@@ -218,24 +172,11 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 
 /* === DICE === */
 .dice-stage{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:44px 20px 32px;margin-bottom:20px;perspective:900px}
-.dice{
-  width:112px;height:112px;border-radius:22px;
-  display:grid;place-items:center;font-size:3.8rem;line-height:1;
-  background:linear-gradient(150deg,#FFFEF5 0%,#F0E6CE 50%,#DFD2B3 100%);
-  border:2.5px solid rgba(26,15,10,0.25);
-  box-shadow:
-    inset 0 3px 0 rgba(255,255,255,0.9),
-    inset 0 -6px 14px rgba(0,0,0,0.15),
-    inset 0 0 24px rgba(255,215,0,0.08),
-    0 18px 36px rgba(0,0,0,0.5),
-    0 6px 12px rgba(0,0,0,0.35),
-    0 0 24px rgba(255,215,0,0.15);
-  position:relative;user-select:none;
-  transform-style:preserve-3d;
-}
+.dice{width:118px;height:118px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(150deg,#FFFEF5 0%,#F0E6CE 50%,#DFD2B3 100%);border:2.5px solid rgba(26,15,10,0.25);box-shadow:inset 0 3px 0 rgba(255,255,255,0.9),inset 0 -6px 14px rgba(0,0,0,0.15),inset 0 0 24px rgba(255,215,0,0.08),0 18px 36px rgba(0,0,0,0.5),0 6px 12px rgba(0,0,0,0.35),0 0 24px rgba(255,215,0,0.15);position:relative;user-select:none;transform-style:preserve-3d}
 .dice::before{content:'';position:absolute;inset:8px;border-radius:15px;border:1px solid rgba(0,0,0,0.06);pointer-events:none}
 .dice::after{content:'';position:absolute;inset:0;border-radius:22px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.4),transparent 50%);pointer-events:none}
-.dice__face{position:relative;z-index:1;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.25));transition:transform 0.2s}
+.dice__face{position:relative;z-index:1;width:76px;height:76px;filter:drop-shadow(0 4px 6px rgba(0,0,0,0.25));transition:transform 0.2s}
+.dice__face svg{width:100%;height:100%;display:block}
 .dice.is-rolling{animation:diceShake 0.28s infinite}
 .dice.is-rolling .dice__face{animation:diceFaceSpin 0.4s infinite linear}
 .dice--1{animation-delay:0s}
@@ -245,46 +186,25 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 .dice--1.is-settled{animation-delay:0s}
 .dice--2.is-settled{animation-delay:0.12s}
 .dice--3.is-settled{animation-delay:0.24s}
-
-@keyframes diceShake{
-  0%{transform:translate(0,0) rotate(-10deg) scale(1)}
-  25%{transform:translate(6px,-10px) rotate(8deg) scale(1.06)}
-  50%{transform:translate(-5px,6px) rotate(-7deg) scale(0.94)}
-  75%{transform:translate(7px,-6px) rotate(11deg) scale(1.03)}
-  100%{transform:translate(0,0) rotate(-10deg) scale(1)}
-}
-@keyframes diceFaceSpin{
-  0%{transform:rotate(0) scale(1)}
-  50%{transform:rotate(180deg) scale(1.15)}
-  100%{transform:rotate(360deg) scale(1)}
-}
-@keyframes diceSettle{
-  0%{transform:translateY(-90px) rotate(-30deg) scale(0.6);opacity:0.2}
-  50%{transform:translateY(8px) rotate(14deg) scale(1.18);opacity:1}
-  75%{transform:translateY(-6px) rotate(-6deg) scale(0.96)}
-  100%{transform:translateY(0) rotate(0) scale(1)}
-}
+@keyframes diceShake{0%{transform:translate(0,0) rotate(-10deg) scale(1)}25%{transform:translate(6px,-10px) rotate(8deg) scale(1.06)}50%{transform:translate(-5px,6px) rotate(-7deg) scale(0.94)}75%{transform:translate(7px,-6px) rotate(11deg) scale(1.03)}100%{transform:translate(0,0) rotate(-10deg) scale(1)}}
+@keyframes diceFaceSpin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.15)}100%{transform:rotate(360deg) scale(1)}}
+@keyframes diceSettle{0%{transform:translateY(-90px) rotate(-30deg) scale(0.6);opacity:0.2}50%{transform:translateY(8px) rotate(14deg) scale(1.18);opacity:1}75%{transform:translateY(-6px) rotate(-6deg) scale(0.96)}100%{transform:translateY(0) rotate(0) scale(1)}}
 .rolling-text{text-align:center;color:var(--text-muted);font-size:1rem;font-weight:600;margin-bottom:16px}
 
 .result{background:var(--surface);border:1.5px solid var(--border-strong);border-radius:var(--radius-lg);padding:24px;margin-bottom:20px;animation:popIn 0.5s var(--ease)}
 .result__header{text-align:center;margin-bottom:20px}
 .result__title{font-size:1.3rem;margin-bottom:6px;color:var(--gold)}
 .result__dice-row{display:flex;justify-content:center;gap:18px;margin-bottom:24px;flex-wrap:wrap}
-.result__dice{
-  width:88px;height:88px;border-radius:18px;display:grid;place-items:center;font-size:3rem;
-  background:linear-gradient(150deg,#FFFEF5,#F0E6CE 50%,#DFD2B3 100%);
-  border:2.5px solid rgba(26,15,10,0.25);
-  box-shadow:inset 0 3px 0 rgba(255,255,255,0.9),inset 0 -5px 10px rgba(0,0,0,0.12),0 10px 24px rgba(0,0,0,0.45);
-  position:relative;
-}
+.result__dice{width:92px;height:92px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(150deg,#FFFEF5,#F0E6CE 50%,#DFD2B3 100%);border:2.5px solid rgba(26,15,10,0.25);box-shadow:inset 0 3px 0 rgba(255,255,255,0.9),inset 0 -5px 10px rgba(0,0,0,0.12),0 10px 24px rgba(0,0,0,0.45);position:relative}
 .result__dice::after{content:'';position:absolute;inset:0;border-radius:18px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,0.35),transparent 50%);pointer-events:none}
-.result__dice-face{position:relative;z-index:1;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.25))}
+.result__dice-face{position:relative;z-index:1;width:64px;height:64px;filter:drop-shadow(0 3px 5px rgba(0,0,0,0.25))}
+.result__dice-face svg{width:100%;height:100%;display:block}
 .result__breakdown-title{font-size:0.82rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);font-weight:700;margin-bottom:12px}
-.result__breakdown{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.result__row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:0.9rem;border-left:3px solid transparent}
+.result__row{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 14px;background:var(--surface-2);border-radius:10px;font-size:0.9rem;border-left:3px solid transparent;margin-bottom:8px}
 .result__row.is-win{border-left-color:var(--green);background:rgba(6,214,160,0.08)}
 .result__row.is-lose{border-left-color:var(--red);background:rgba(230,57,70,0.05)}
-.result__row-emoji{font-size:1.5rem}
+.result__row-art{width:36px;height:36px}
+.result__row-art svg{width:100%;height:100%;display:block}
 .result__row-name{font-weight:600}
 .result__row-count{font-size:0.82rem;color:var(--text-muted);font-family:var(--font-head);font-weight:600}
 .result__row-win{font-family:var(--font-head);font-weight:800;font-size:1rem}
@@ -345,11 +265,13 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
   .game__title{justify-self:center}
   .game__money{align-items:center;flex-direction:row;gap:8px;justify-content:center}
   .symbols{gap:8px;padding:12px}
-  .symbol{padding:12px 4px;min-height:100px;border-radius:14px}
-  .symbol__emoji{font-size:2.2rem}
+  .symbol{padding:12px 4px;min-height:110px;border-radius:14px}
+  .symbol__art{width:58px;height:58px}
   .symbol__name{font-size:0.82rem}
-  .dice{width:90px;height:90px;font-size:3rem}
-  .result__dice{width:70px;height:70px;font-size:2.4rem}
+  .dice{width:96px;height:96px}
+  .dice__face{width:60px;height:60px}
+  .result__dice{width:76px;height:76px}
+  .result__dice-face{width:52px;height:52px}
   .total-bar{grid-template-columns:1fr;gap:14px}
   .total-bar__actions{justify-content:stretch}
   .total-bar__actions .btn{flex:1}
@@ -358,11 +280,13 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 }
 @media (max-width:400px){
   .symbols{gap:6px;padding:10px}
-  .symbol{min-height:88px}
-  .symbol__emoji{font-size:1.9rem}
+  .symbol{min-height:96px}
+  .symbol__art{width:48px;height:48px}
   .symbol__name{font-size:0.76rem}
-  .dice{width:76px;height:76px;font-size:2.4rem;gap:16px}
-  .result__dice{width:58px;height:58px;font-size:2rem}
+  .dice{width:80px;height:80px}
+  .dice__face{width:50px;height:50px}
+  .result__dice{width:62px;height:62px}
+  .result__dice-face{width:44px;height:44px}
   .lobby__code{font-size:1.25rem}
   .rank-item{grid-template-columns:auto 1fr auto;gap:10px;padding:10px 12px}
   .rank-item__delta{display:none}
@@ -373,16 +297,53 @@ input[type="range"]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;b
 </style>
 </head>
 <body>
+
+<!-- ============ SHARED SVG GRADIENT DEFS (hidden) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="deerGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D4924A"/>
+      <stop offset="1" stop-color="#8B5A24"/>
+    </linearGradient>
+    <radialGradient id="gourdGrad" cx="35%" cy="30%">
+      <stop offset="0" stop-color="#FFC964"/>
+      <stop offset="0.6" stop-color="#E67E22"/>
+      <stop offset="1" stop-color="#B85C10"/>
+    </radialGradient>
+    <linearGradient id="roosterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9D5C"/>
+      <stop offset="1" stop-color="#C0392B"/>
+    </linearGradient>
+    <linearGradient id="fishGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6EC6F5"/>
+      <stop offset="1" stop-color="#2E86DE"/>
+    </linearGradient>
+    <radialGradient id="crabGrad" cx="40%" cy="35%">
+      <stop offset="0" stop-color="#FF7A6B"/>
+      <stop offset="0.6" stop-color="#E63946"/>
+      <stop offset="1" stop-color="#A02030"/>
+    </radialGradient>
+    <linearGradient id="shrimpGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFC0A8"/>
+      <stop offset="1" stop-color="#E63946"/>
+    </linearGradient>
+  </defs>
+</svg>
+
 <div class="top-actions">
   <button id="btn-leave" title="Rời phòng" aria-label="Rời phòng" style="display:none">✕</button>
 </div>
 <div id="app"></div>
+
 <script>
-/* ============================ SOUND ============================ */
+/* ============================================================
+   ÂM THANH (Web Audio API)
+   ============================================================ */
 const Sound = {
-  enabled:true,ctx:null,
+  enabled:true, ctx:null,
   init(){if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){this.enabled=false;}}if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
   tone(freq,dur,type='sine',vol=0.08,delay=0){if(!this.enabled)return;const ctx=this.init();if(!ctx)return;const t=ctx.currentTime+delay;const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur);},
+  click(){this.tone(1200,0.06,'square',0.03);},        // ← FIX
   chip(){this.tone(1400,0.06,'square',0.04);},
   lock(){this.tone(700,0.1,'sine',0.08);setTimeout(()=>this.tone(1000,0.12,'sine',0.08),80);},
   diceRoll(){for(let i=0;i<10;i++)setTimeout(()=>this.tone(200+Math.random()*400,0.04,'square',0.03),i*80);},
@@ -392,45 +353,120 @@ const Sound = {
   error(){this.tone(180,0.2,'sawtooth',0.1);}
 };
 
-/* ============================ SYMBOLS (order: Nai-Bầu-Gà / Cá-Cua-Tôm) ============================ */
+/* ============================================================
+   SVG ILLUSTRATIONS cho 6 linh vật
+   ============================================================ */
+const SVG_NAI = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 32 L47 15 M47 20 L41 14 M47 20 L53 12 M50 32 L60 18 M56 22 L62 15" stroke="#4A2F14" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="57" cy="64" rx="22" ry="17" fill="url(#deerGrad)"/>
+  <path d="M44 52 Q42 60 46 70 L54 71 Q57 60 54 50Z" fill="url(#deerGrad)"/>
+  <ellipse cx="42" cy="46" rx="13" ry="11" fill="url(#deerGrad)"/>
+  <ellipse cx="30" cy="49" rx="5.5" ry="4" fill="#3D2812"/>
+  <ellipse cx="28.5" cy="47.5" rx="1.5" ry="0.9" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="40" cy="43" r="2" fill="#1A0F0A"/>
+  <circle cx="40.5" cy="42.5" r="0.7" fill="#fff"/>
+  <ellipse cx="52" cy="37" rx="4" ry="5.5" fill="#7A4E1F" transform="rotate(20 52 37)"/>
+  <path d="M46 78 L44 92 M60 78 L62 92 M70 76 L72 90" stroke="#4A2F14" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="56" cy="57" r="1.5" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="63" cy="60" r="1.5" fill="rgba(255,255,255,0.5)"/>
+  <circle cx="59" cy="67" r="1.5" fill="rgba(255,255,255,0.5)"/>
+</svg>`;
+
+const SVG_BAU = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 21 L50 12" stroke="#5C3D1F" stroke-width="3" stroke-linecap="round"/>
+  <path d="M50 14 Q60 7 67 17 Q59 23 50 14Z" fill="#4A8B3D"/>
+  <path d="M50 14 L58 16" stroke="#2E5C24" stroke-width="1" fill="none"/>
+  <ellipse cx="50" cy="33" rx="11" ry="12" fill="url(#gourdGrad)"/>
+  <ellipse cx="50" cy="63" rx="25" ry="22" fill="url(#gourdGrad)"/>
+  <ellipse cx="40" cy="55" rx="6" ry="12" fill="rgba(255,255,255,0.3)" transform="rotate(-20 40 55)"/>
+  <ellipse cx="60" cy="70" rx="3" ry="6" fill="rgba(0,0,0,0.15)" transform="rotate(20 60 70)"/>
+</svg>`;
+
+const SVG_GA = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M65 55 Q88 32 84 55 Q80 72 68 68Z" fill="#E63946"/>
+  <path d="M67 58 Q92 50 86 72 Q78 82 68 74Z" fill="#FFB84D"/>
+  <path d="M64 62 Q82 70 76 84 Q68 82 60 76Z" fill="#2E86DE"/>
+  <ellipse cx="50" cy="62" rx="18" ry="16" fill="url(#roosterGrad)"/>
+  <circle cx="38" cy="42" r="11" fill="url(#roosterGrad)"/>
+  <path d="M28 32 Q30 24 33 30 Q35 22 38 30 Q41 24 42 32 Q43 34 42 36 L28 36Z" fill="#E63946"/>
+  <ellipse cx="32" cy="52" rx="3" ry="4" fill="#E63946"/>
+  <path d="M27 43 L19 45 L27 48Z" fill="#FFB84D"/>
+  <circle cx="32" cy="40" r="2" fill="#1A0F0A"/>
+  <circle cx="32.5" cy="39.5" r="0.7" fill="#fff"/>
+  <path d="M46 76 L46 88 M42 88 L50 88 M42 91 L46 88 M50 91 L46 88" stroke="#FFB84D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M55 76 L55 88 M51 88 L59 88 M51 91 L55 88 M59 91 L55 88" stroke="#FFB84D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+const SVG_CA = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M78 50 L94 36 L88 50 L94 64Z" fill="#1E5FA0"/>
+  <ellipse cx="48" cy="52" rx="30" ry="17" fill="url(#fishGrad)"/>
+  <path d="M38 38 Q48 24 60 38Z" fill="#1E5FA0"/>
+  <path d="M40 66 Q48 78 58 66Z" fill="#1E5FA0"/>
+  <path d="M55 48 Q58 52 55 56 M63 48 Q66 52 63 56 M71 48 Q74 52 71 56" stroke="rgba(255,255,255,0.5)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="30" cy="48" r="4" fill="#fff"/>
+  <circle cx="30" cy="48" r="2.2" fill="#1A0F0A"/>
+  <circle cx="30.8" cy="47" r="0.8" fill="#fff"/>
+  <path d="M20 50 Q19 53 21 54" stroke="#1A0F0A" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const SVG_CUA = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M25 65 Q15 70 12 80 M30 70 Q22 78 22 88 M40 72 Q36 82 38 90" stroke="#A02030" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M75 65 Q85 70 88 80 M70 70 Q78 78 78 88 M60 72 Q64 82 62 90" stroke="#A02030" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M22 48 Q8 42 4 30 Q6 26 10 28 Q14 38 24 44Z" fill="url(#crabGrad)"/>
+  <path d="M78 48 Q92 42 96 30 Q94 26 90 28 Q86 38 76 44Z" fill="url(#crabGrad)"/>
+  <ellipse cx="50" cy="60" rx="30" ry="18" fill="url(#crabGrad)"/>
+  <ellipse cx="42" cy="53" rx="8" ry="3" fill="rgba(255,255,255,0.35)"/>
+  <line x1="40" y1="46" x2="38" y2="32" stroke="#A02030" stroke-width="3" stroke-linecap="round"/>
+  <line x1="60" y1="46" x2="62" y2="32" stroke="#A02030" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="38" cy="30" r="4.5" fill="#fff"/>
+  <circle cx="38" cy="30" r="2.2" fill="#1A0F0A"/>
+  <circle cx="62" cy="30" r="4.5" fill="#fff"/>
+  <circle cx="62" cy="30" r="2.2" fill="#1A0F0A"/>
+  <path d="M45 64 Q50 67 55 64" stroke="#A02030" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg>`;
+
+const SVG_TOM = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <path d="M72 68 L88 60 L86 72 L94 76 L82 82 L78 76Z" fill="url(#shrimpGrad)"/>
+  <path d="M78 68 L90 64 M78 72 L92 72 M78 76 L90 80" stroke="rgba(0,0,0,0.2)" stroke-width="1"/>
+  <path d="M35 42 Q48 30 62 40 Q72 52 66 64 Q56 76 40 74 Q28 70 28 55 Q28 44 35 42Z" fill="url(#shrimpGrad)"/>
+  <path d="M42 44 Q46 52 42 60 M54 40 Q58 50 54 58 M64 44 Q68 54 64 62" stroke="rgba(255,255,255,0.4)" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <circle cx="30" cy="48" r="10" fill="url(#shrimpGrad)"/>
+  <circle cx="25" cy="45" r="2.5" fill="#fff"/>
+  <circle cx="25" cy="45" r="1.5" fill="#1A0F0A"/>
+  <circle cx="25.5" cy="44.5" r="0.5" fill="#fff"/>
+  <path d="M22 42 Q10 28 4 18 M22 44 Q10 36 4 28" stroke="#E63946" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="48" cy="50" rx="10" ry="3" fill="rgba(255,255,255,0.3)" transform="rotate(-20 48 50)"/>
+</svg>`;
+
 const SYMBOLS = [
-  {id:'nai',name:'Nai',emoji:'🦌',color:'#C9843D'},
-  {id:'bau',name:'Bầu',emoji:'🎃',color:'#E67E22'},
-  {id:'ga', name:'Gà', emoji:'🐓',color:'#D4A017'},
-  {id:'ca', name:'Cá', emoji:'🐟',color:'#2E86DE'},
-  {id:'cua',name:'Cua',emoji:'🦀',color:'#C0392B'},
-  {id:'tom',name:'Tôm',emoji:'🦐',color:'#D63384'},
+  {id:'nai', name:'Nai', color:'#C9843D', svg: SVG_NAI},
+  {id:'bau', name:'Bầu', color:'#E67E22', svg: SVG_BAU},
+  {id:'ga',  name:'Gà',  color:'#D4A017', svg: SVG_GA},
+  {id:'ca',  name:'Cá',  color:'#2E86DE', svg: SVG_CA},
+  {id:'cua', name:'Cua', color:'#C0392B', svg: SVG_CUA},
+  {id:'tom', name:'Tôm', color:'#D63384', svg: SVG_TOM},
 ];
 const SYMBOL_MAP = Object.fromEntries(SYMBOLS.map(s=>[s.id,s]));
 
-/* ============================ FAIR DICE ============================ */
+/* ============================================================
+   FAIR DICE + UTILS
+   ============================================================ */
 function fairDie(){const buf=new Uint32Array(1);const limit=Math.floor(0xFFFFFFFF/6)*6;while(true){crypto.getRandomValues(buf);if(buf[0]<limit)return buf[0]%6;}}
-
-/* ============================ UTILS ============================ */
 function genId(){return Math.random().toString(36).slice(2)+Date.now().toString(36);}
 function genCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=chars[Math.floor(Math.random()*chars.length)];return c;}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function formatMoney(n){return n.toLocaleString('vi-VN');}
 
-/* ============================ PEER CHANNEL (WebRTC) ============================ */
+/* ============================================================
+   PEER CHANNEL (WebRTC)
+   ============================================================ */
 class PeerChannel {
   constructor(){this.peer=null;this.connections=[];this.listeners=[];this.isHost=false;this.code=null;this.destroyed=false;}
-
-  static async createHost(code){
-    const ch = new PeerChannel();
-    ch.isHost = true; ch.code = code;
-    await ch._initHost();
-    return ch;
-  }
-  static async joinAsClient(code){
-    const ch = new PeerChannel();
-    ch.isHost = false; ch.code = code;
-    await ch._initClient();
-    return ch;
-  }
+  static async createHost(code){const ch=new PeerChannel();ch.isHost=true;ch.code=code;await ch._initHost();return ch;}
+  static async joinAsClient(code){const ch=new PeerChannel();ch.isHost=false;ch.code=code;await ch._initClient();return ch;}
   _initHost(){
     return new Promise((resolve,reject)=>{
-      if(typeof Peer === 'undefined'){reject(new Error('Thư viện kết nối chưa tải xong'));return;}
+      if(typeof Peer==='undefined'){reject(new Error('Thư viện kết nối chưa tải xong'));return;}
       let resolved=false;
       this.peer = new Peer(this.code,{debug:0});
       const timeout = setTimeout(()=>{if(!resolved){resolved=true;try{this.peer.destroy();}catch(e){}reject(new Error('Hết thời gian kết nối (15s)'));}},15000);
@@ -446,7 +482,7 @@ class PeerChannel {
   }
   _initClient(){
     return new Promise((resolve,reject)=>{
-      if(typeof Peer === 'undefined'){reject(new Error('Thư viện kết nối chưa tải xong'));return;}
+      if(typeof Peer==='undefined'){reject(new Error('Thư viện kết nối chưa tải xong'));return;}
       let resolved=false;
       this.peer = new Peer({debug:0});
       const timeout = setTimeout(()=>{if(!resolved){resolved=true;try{this.peer.destroy();}catch(e){}reject(new Error('Hết thời gian kết nối (20s)'));}},20000);
@@ -461,39 +497,22 @@ class PeerChannel {
     });
   }
   on(fn){this.listeners.push(fn);}
-  broadcastState(state){
-    if(!this.isHost)return;
-    const msg={type:'state',state};
-    this.connections.forEach(conn=>{if(conn.open){try{conn.send(msg);}catch(e){}}});
-  }
-  sendAction(msg){
-    if(this.isHost)return;
-    if(this.connections[0]&&this.connections[0].open){try{this.connections[0].send(msg);}catch(e){}}
-  }
-  destroy(){
-    this.destroyed = true;
-    this.connections.forEach(c=>{try{c.close();}catch(e){}});
-    if(this.peer){try{this.peer.destroy();}catch(e){}}
-    this.connections=[];this.listeners=[];
-  }
+  broadcastState(state){if(!this.isHost)return;const msg={type:'state',state};this.connections.forEach(conn=>{if(conn.open){try{conn.send(msg);}catch(e){}}});}
+  sendAction(msg){if(this.isHost)return;if(this.connections[0]&&this.connections[0].open){try{this.connections[0].send(msg);}catch(e){}}}
+  destroy(){this.destroyed=true;this.connections.forEach(c=>{try{c.close();}catch(e){}});if(this.peer){try{this.peer.destroy();}catch(e){}}this.connections=[];this.listeners=[];}
 }
 
-/* ============================ GAME ============================ */
+/* ============================================================
+   GAME
+   ============================================================ */
 class Game {
   constructor(){
     let id = sessionStorage.getItem('bc-myId');
     if(!id){id=genId();sessionStorage.setItem('bc-myId',id);}
-    this.myId = id;
-    this.role = null;
-    this.channel = null;
-    this.state = null;
-    this.error = null;
-    this.connecting = false;
-    this.renderFn = null;
-    this.localBets = {};
-    this.selectedChipIdx = 0;
-    this.rollingTimer = null;
-    this.connToPlayer = new Map();
+    this.myId=id; this.role=null; this.channel=null; this.state=null;
+    this.error=null; this.connecting=false; this.renderFn=null;
+    this.localBets={}; this.selectedChipIdx=0; this.rollingTimer=null;
+    this.connToPlayer=new Map();
   }
   onRender(fn){this.renderFn=fn;}
   emit(){if(this.renderFn)this.renderFn(this.state,this);}
@@ -506,7 +525,7 @@ class Game {
         code = genCode();
         try { channel = await PeerChannel.createHost(code); break; }
         catch(err){
-          if(err.type==='unavailable-id'||err.type==='network'&&attempt<2) continue;
+          if(err.type==='unavailable-id'||err.type==='network') continue;
           throw err;
         }
       }
@@ -526,7 +545,7 @@ class Game {
       this._publish();
     } catch(err){
       this.connecting=false;
-      this.error = this._errMsg(err);
+      this.error=this._errMsg(err);
       this.emit();
     }
   }
@@ -536,14 +555,14 @@ class Game {
     try {
       const channel = await PeerChannel.joinAsClient(code);
       this.role='client'; this.channel=channel; this.connecting=false;
-      this.channel.on((msg,conn)=>this._onClientMessage(msg));
+      this.channel.on((msg)=>this._onClientMessage(msg));
       sessionStorage.setItem('bc-role','client');
       sessionStorage.setItem('bc-room',code);
       sessionStorage.setItem('bc-name',name);
       this.channel.sendAction({type:'join',playerId:this.myId,name});
     } catch(err){
       this.connecting=false;
-      this.error = this._errMsg(err);
+      this.error=this._errMsg(err);
       this.emit();
     }
   }
@@ -564,11 +583,11 @@ class Game {
     if(!msg||!msg.type)return;
     if(msg.type==='join'){
       this.connToPlayer.set(conn, msg.playerId);
-      // Gửi state hiện tại cho client mới
-      if(this.state){
-        try { conn.send({type:'state', state:this.state}); } catch(e){}
-      }
-    } else if(msg.type==='__disconnect'){
+      if(this.state){try{conn.send({type:'state',state:this.state});}catch(e){}}
+      this._handleAction(msg);
+      return;
+    }
+    if(msg.type==='__disconnect'){
       const pid = this.connToPlayer.get(conn);
       if(pid){this.connToPlayer.delete(conn);this._handleAction({type:'leave',playerId:pid});}
       return;
@@ -605,11 +624,7 @@ class Game {
       s.players.push(this._newPlayer(msg.playerId,nm,s.config.startCapital));
     }
     else if(t==='leave'){
-      const idx = s.players.findIndex(p=>p.id===msg.playerId);
-      if(idx>=0){
-        if(s.phase==='lobby') s.players.splice(idx,1);
-        else s.players.splice(idx,1);
-      }
+      s.players = s.players.filter(p=>p.id!==msg.playerId);
     }
     else if(t==='start'){
       if(s.hostId!==msg.playerId||s.phase!=='lobby')return this._publish();
@@ -622,7 +637,7 @@ class Game {
       const p = s.players.find(x=>x.id===msg.playerId);
       if(!p||p.locked)return this._publish();
       const bets = msg.bets||{};
-      let total = 0; const clean={};
+      let total=0; const clean={};
       for(const sym in bets){
         const amt = Math.floor(Number(bets[sym])||0);
         if(amt>0&&SYMBOL_MAP[sym]){clean[sym]=amt;total+=amt;}
@@ -659,7 +674,7 @@ class Game {
     s.players.forEach(p=>{
       const bets = p.lockedBets||{};
       const betTotal = Object.values(bets).reduce((a,b)=>a+b,0);
-      let payout = 0; const breakdown = {};
+      let payout=0; const breakdown={};
       SYMBOLS.forEach((sym,idx)=>{
         const bet = bets[sym.id]||0;
         if(bet<=0)return;
@@ -694,9 +709,7 @@ class Game {
   }
 
   leave(){
-    if(this.channel&&this.role==='client'){
-      try{this.channel.sendAction({type:'leave',playerId:this.myId});}catch(e){}
-    }
+    if(this.channel&&this.role==='client'){try{this.channel.sendAction({type:'leave',playerId:this.myId});}catch(e){}}
     if(this.rollingTimer)clearTimeout(this.rollingTimer);
     if(this.channel)this.channel.destroy();
     sessionStorage.removeItem('bc-role');
@@ -706,7 +719,9 @@ class Game {
   }
 }
 
-/* ============================ RENDER ============================ */
+/* ============================================================
+   RENDER
+   ============================================================ */
 const game = new Game();
 let diceAnimInterval = null;
 function stopDiceAnim(){if(diceAnimInterval){clearInterval(diceAnimInterval);diceAnimInterval=null;}}
@@ -747,7 +762,9 @@ function render(state, g){
   }
 }
 
-/* ============================ ENTRY ============================ */
+/* ============================================================
+   ENTRY
+   ============================================================ */
 function renderEntry(){
   return `
     <div class="entry">
@@ -806,7 +823,7 @@ function bindEntryEvents(app, g){
   nameInput.focus();
   roundsInput.addEventListener('input',()=>{roundsVal.textContent=roundsInput.value;});
 
-  const tryCreate = async () => {
+  const tryCreate = () => {
     const name = nameInput.value.trim();
     if(!name){nameInput.classList.add('input--error');nameInput.focus();return;}
     const config = {
@@ -814,9 +831,9 @@ function bindEntryEvents(app, g){
       totalRounds: parseInt(roundsInput.value,10),
     };
     Sound.lock();
-    await g.createRoom(name, config);
+    g.createRoom(name, config).catch(()=>{});
   };
-  const tryJoin = async () => {
+  const tryJoin = () => {
     const name = nameInput.value.trim();
     const code = codeInput.value.trim().toUpperCase();
     let ok = true;
@@ -824,7 +841,7 @@ function bindEntryEvents(app, g){
     if(!/^[A-Z0-9]{6}$/.test(code)){codeInput.classList.add('input--error');ok=false;}
     if(!ok)return;
     Sound.lock();
-    await g.joinRoom(code, name);
+    g.joinRoom(code, name).catch(()=>{});
   };
   app.querySelector('#btn-create').addEventListener('click',tryCreate);
   app.querySelector('#btn-join').addEventListener('click',tryJoin);
@@ -834,7 +851,9 @@ function bindEntryEvents(app, g){
   codeInput.addEventListener('keydown',e=>{if(e.key==='Enter')tryJoin();});
 }
 
-/* ============================ LOBBY ============================ */
+/* ============================================================
+   LOBBY
+   ============================================================ */
 function renderLobby(state, g){
   const isHost = state.hostId===g.myId;
   return `
@@ -886,7 +905,9 @@ function bindLobbyEvents(app, g, state){
   if(sb)sb.addEventListener('click',()=>g.action({type:'start'}));
 }
 
-/* ============================ GAME ============================ */
+/* ============================================================
+   GAME
+   ============================================================ */
 function renderGame(state, g){
   const me = state.players.find(p=>p.id===g.myId);
   const header = `
@@ -898,7 +919,7 @@ function renderGame(state, g){
       </div>
       <div class="game__money">
         <span class="game__money-label">Ví của bạn</span>
-        <span class="game__money-value" id="money-display">${formatMoney(me.money)}</span>
+        <span class="game__money-value">${formatMoney(me.money)}</span>
       </div>
     </div>`;
 
@@ -918,11 +939,9 @@ function renderPlayerStrip(state,g){
   return `<div class="player-strip">
     ${state.players.map(p=>{
       const isMe = p.id===g.myId;
-      const pendingBets = isMe && state.phase==='betting' ? sumLocalBets(g) : 0;
-      const displayMoney = p.money;
       return `<div class="p-strip-item ${isMe?'is-me':''} ${p.locked?'is-locked':''}">
         <span class="p-strip-name">${esc(p.name)}${p.id===state.hostId?' 👑':''}</span>
-        <span class="p-strip-money">💰 ${formatMoney(displayMoney)}</span>
+        <span class="p-strip-money">💰 ${formatMoney(p.money)}</span>
         <span class="p-strip-status">${p.locked?'✓ Đã khoá':'⏳ Chờ cược'}</span>
       </div>`;
     }).join('')}
@@ -951,7 +970,7 @@ function renderBetting(state,g,me){
     <div class="phase phase--betting">
       <div class="phase__title">
         <h2>🎯 Đặt cược</h2>
-        <p>Chọn biểu tượng để đặt cược. Mỗi xúc xắc trùng trả thưởng bội số.</p>
+        <p>Chọn linh vật để đặt cược. Mỗi xúc xắc trùng trả thưởng bội số.</p>
       </div>
       <div class="symbols">
         ${SYMBOLS.map(sym=>{
@@ -960,7 +979,7 @@ function renderBetting(state,g,me){
           return `<div class="symbol ${bet>0?'has-bet':''} ${!canAdd&&!myLocked?'is-disabled':''}"
                        data-sym="${sym.id}" style="--sym-color:${sym.color}"
                        role="button" tabindex="0" aria-label="Đặt cược ${sym.name}${bet?' đang cược '+formatMoney(bet):''}">
-            <span class="symbol__emoji">${sym.emoji}</span>
+            <span class="symbol__art">${sym.svg}</span>
             <span class="symbol__name">${sym.name}</span>
             <span class="symbol__bet">${formatMoney(bet)}</span>
             ${bet>0?`<button class="symbol__sub" data-remove="${sym.id}" aria-label="Giảm cược ${sym.name}">−</button>`:''}
@@ -1032,9 +1051,9 @@ function renderRolling(state,g,me){
         document.querySelectorAll('.dice').forEach(el=>{
           const randSym = SYMBOLS[Math.floor(Math.random()*6)];
           const face = el.querySelector('.dice__face');
-          if(face)face.textContent = randSym.emoji;
+          if(face)face.innerHTML = randSym.svg;
         });
-      },70);
+      },80);
     }
     Sound.diceRoll();
   },0);
@@ -1045,9 +1064,9 @@ function renderRolling(state,g,me){
         <p>Chờ chút, dealer đang lắc!</p>
       </div>
       <div class="dice-stage">
-        <div class="dice dice--1 is-rolling"><span class="dice__face">🎃</span></div>
-        <div class="dice dice--2 is-rolling"><span class="dice__face">🦀</span></div>
-        <div class="dice dice--3 is-rolling"><span class="dice__face">🦐</span></div>
+        <div class="dice dice--1 is-rolling"><div class="dice__face">${SYMBOLS[0].svg}</div></div>
+        <div class="dice dice--2 is-rolling"><div class="dice__face">${SYMBOLS[4].svg}</div></div>
+        <div class="dice dice--3 is-rolling"><div class="dice__face">${SYMBOLS[5].svg}</div></div>
       </div>
       <p class="rolling-text">Kết quả hiện ra sau giây lát...</p>
     </div>`;
@@ -1073,7 +1092,7 @@ function renderResult(state,g,me){
     const winClass = bd.win>0?'is-win':'is-lose';
     const net = bd.win-bd.bet;
     return `<div class="result__row ${winClass}">
-      <span class="result__row-emoji">${sym.emoji}</span>
+      <span class="result__row-art">${sym.svg}</span>
       <span class="result__row-name">${sym.name}</span>
       <span class="result__row-count">×${bd.cnt}</span>
       <span class="result__row-win">${net>0?'+':''}${formatMoney(net)}</span>
@@ -1100,7 +1119,7 @@ function renderResult(state,g,me){
         <div class="result__dice-row">
           ${dice.map((d,i)=>{
             const sym = SYMBOLS[d];
-            return `<div class="result__dice is-settled dice--${i+1}"><span class="result__dice-face">${sym.emoji}</span></div>`;
+            return `<div class="result__dice"><div class="result__dice-face">${sym.svg}</div></div>`;
           }).join('')}
         </div>
         <div class="result__breakdown-title">Chi tiết cược</div>
@@ -1224,35 +1243,18 @@ function bindGameEvents(app,g,state){
   }
   if(state.phase==='result'){
     const nextBtn = app.querySelector('#btn-next');
-    if(nextBtn)nextBtn.addEventListener('click',()=>{Sound.click();g.action({type:'nextRound'});});
+    if(nextBtn)nextBtn.addEventListener('click',()=>{
+      Sound.click?.();
+      g.action({type:'nextRound'});
+    });
   }
   if(state.phase==='end'){
     const restartBtn = app.querySelector('#btn-restart');
-    if(restartBtn)restartBtn.addEventListener('click',()=>{Sound.click();g.action({type:'restart'});});
+    if(restartBtn)restartBtn.addEventListener('click',()=>{
+      Sound.click?.();
+      g.action({type:'restart'});
+    });
   }
 }
 
 document.getElementById('btn-leave').addEventListener('click',()=>{
-  if(confirm('Rời phòng và quay lại màn hình chính?'))game.leave();
-});
-
-game.onRender(render);
-
-/* Auto rejoin (best effort — PeerJS sẽ tạo peer mới) */
-(function autoRejoin(){
-  const role = sessionStorage.getItem('bc-role');
-  const room = sessionStorage.getItem('bc-room');
-  const name = sessionStorage.getItem('bc-name');
-  if(!role||!room||!name){game.emit();return;}
-  // Với PeerJS, không thể rejoin host vì state là in-memory.
-  // Client có thể join lại:
-  if(role==='client'){game.joinRoom(room, name); return;}
-  // Host đã reload → mất phòng. Reset về entry.
-  sessionStorage.removeItem('bc-role');
-  sessionStorage.removeItem('bc-room');
-  sessionStorage.removeItem('bc-name');
-  game.emit();
-})();
-</script>
-</body>
-</html>
