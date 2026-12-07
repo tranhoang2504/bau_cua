@@ -1,6 +1,3 @@
-Đây là full HTML hoàn chỉnh — đã fix bug "Vòng tiếp theo", vẽ lại 6 hình bầu cua bằng SVG vector (nai, bầu, gà, cá, cua, tôm) đẹp và sắc nét ở mọi kích thước.
-
-```html
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -1280,28 +1277,3 @@ game.onRender(render);
 </script>
 </body>
 </html>
-```
-
----
-
-🔧 Những gì đã sửa
-
-Vấn đề Chi tiết
-Bug "Vòng tiếp theo" Sound.click?.() — thêm hàm click() + optional chaining. Bấm "Vòng tiếp theo" và "Chơi lại" giờ hoạt động
-Hình vẽ bầu cua 6 linh vật được vẽ bằng SVG vector thuần — gradient, shadow, mắt có highlight. Sắc nét ở mọi kích thước, không còn icon emoji
-Thứ tự bố cục Grid 3×2 đúng chuẩn: Nai · Bầu · Gà / Cá · Cua · Tôm
-SVG dùng chung defs Gradient khai báo 1 lần trong <defs> ẩn — tránh trùng ID khi render nhiều SVG cùng lúc (betting + rolling + result)
-Xúc xắc Dùng SVG (không phải emoji), có shadow đa lớp, shake animation, settle bounce
-Responsive SVG .symbol__art, .dice__face, .result__dice-face đều có kích thước riêng, co giãn mượt ở mobile
-Vốn 100k-1tr Select với 4 option: 100.000 / 200.000 / 500.000 / 1.000.000
-
-🎨 Chi tiết 6 linh vật SVG
-
-· 🦌 Nai — thân nâu gradient, gạc 2 nhánh, chấm trắng trên lưng
-· 🎃 Bầu — quả bầu 2 ngấn đặc trưng, cuống + lá xanh, highlight bóng
-· 🐓 Gà — mào đỏ, tích đỏ, đuôi 3 màu (đỏ/vàng/xanh), chân có móng
-· 🐟 Cá — thân xanh gradient, vây trên/dưới/đuôi, vảy pattern, mắt long lanh
-· 🦀 Cua — mai đỏ gradient, 2 càng to, 6 chân, mắt trên cuống
-· 🦐 Tôm — thân cong, đuôi xòe, râu dài, mắt lồi
-
-Mở file → test "Vòng tiếp theo" → sẽ chuyển phase mượt. Nếu vẫn lỗi, gửi console log (F12) tôi soi tiếp nhé! 🎲
